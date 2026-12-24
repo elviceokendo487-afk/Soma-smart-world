@@ -320,6 +320,7 @@ message('Creating your account...');
 const {data,error}=await supabase.auth.signUp({
 email,password,
 options:{
+emailRedirectTo:'https://elviceokendo487-afk.github.io/Soma-smart-world/',
 data:{
 full_name:name,
 phone:phone
