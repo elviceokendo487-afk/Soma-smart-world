@@ -372,8 +372,114 @@ async function loadAdminPayments(){
 const output=document.getElementById('adminArea');
 output.replaceChildren();
 
+
 const heading=makeElement('h3','Administrator Dashboard');
 output.appendChild(heading);
+
+// ADMIN LEARNING MATERIAL UPLOAD
+const panel=document.createElement('div');
+panel.className='panel';
+
+const uploadHeading=makeElement('h3','Upload Learning Materials');
+panel.appendChild(uploadHeading);
+
+const titleInput=document.createElement('input');
+titleInput.placeholder='Material title';
+titleInput.required=true;
+
+const categoryInput=document.createElement('select');
+['Notes','Past Papers','Revision Materials','Study Guides'].forEach(function(value){
+const option=document.createElement('option');
+option.value=value;
+option.textContent=value;
+categoryInput.appendChild(option);
+});
+
+const descriptionInput=document.createElement('input');
+descriptionInput.placeholder='Short description';
+
+const fileInput=document.createElement('input');
+fileInput.type='file';
+fileInput.accept='.pdf,application/pdf';
+fileInput.required=true;
+
+const uploadButton=document.createElement('button');
+uploadButton.className='action';
+uploadButton.textContent='UPLOAD MATERIAL';
+
+const uploadMessage=document.createElement('p');
+
+panel.append(
+titleInput,
+categoryInput,
+descriptionInput,
+fileInput,
+uploadButton,
+uploadMessage
+);
+
+output.appendChild(panel);
+
+uploadButton.onclick=async function(){
+const title=titleInput.value.trim();
+const file=fileInput.files[0];
+
+if(!title || !file){
+uploadMessage.textContent='Enter a title and select a PDF file.';
+return;
+}
+
+if(file.type!=='application/pdf' && !file.name.toLowerCase().endsWith('.pdf')){
+uploadMessage.textContent='Please select a PDF file.';
+return;
+}
+
+if(!currentUser){
+uploadMessage.textContent='Please log in again.';
+return;
+}
+
+uploadButton.disabled=true;
+uploadMessage.textContent='Uploading material...';
+
+const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const storagePath=currentUser.id+'/'+Date.now()+'-'+safeName;
+
+const {error:storageError}=await supabase.storage
+.from('learning-library')
+.upload(storagePath,file,{contentType:'application/pdf'});
+
+if(storageError){
+uploadMessage.textContent='Upload failed: '+storageError.message;
+uploadButton.disabled=false;
+return;
+}
+
+const {error:insertError}=await supabase
+.from('library_items')
+.insert({
+title:title,
+category:categoryInput.value,
+description:descriptionInput.value.trim(),
+storage_path:storagePath
+});
+
+if(insertError){
+await supabase.storage.from('learning-library').remove([storagePath]);
+uploadMessage.textContent='Saving failed: '+insertError.message;
+uploadButton.disabled=false;
+return;
+}
+
+uploadMessage.textContent='Material uploaded successfully!';
+titleInput.value='';
+descriptionInput.value='';
+fileInput.value='';
+uploadButton.disabled=false;
+
+await window.loadLibrary();
+};
+
 
 const refresh=document.createElement('button');
 refresh.className='secondary';
