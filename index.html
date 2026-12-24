@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOMA SMART WORLD</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
@@ -14,7 +15,7 @@ nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap
 nav a{color:white;text-decoration:none;margin:7px}
 .hero{background:linear-gradient(120deg,#102b50,#1769aa);color:white;padding:55px 20px;text-align:center}
 .hero h1{font-size:34px}
-.btn{background:#ffc857;color:#102b50;padding:12px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.btn{background:#ffc857;color:#102b50;padding:12px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
 section{padding:30px 18px;max-width:1050px;margin:auto}
 h2{text-align:center;color:#102b50}
 .intro{text-align:center;color:#64748b;line-height:1.6}
@@ -25,16 +26,21 @@ h2{text-align:center;color:#102b50}
 .card h3{color:#102b50}
 button{cursor:pointer}
 input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5e1;border-radius:7px;font-size:15px}
-.action{background:#102b50;color:white;border:0;padding:12px 18px;border-radius:7px;width:100%;font-weight:bold}
-.secondary{background:#e7eff9;color:#102b50;border:0;padding:11px;border-radius:7px}
+.action{background:#102b50;color:white;border:0;padding:12px 18px;border-radius:7px;width:100%;font-weight:bold;margin:5px 0}
+.secondary{background:#e7eff9;color:#102b50;border:0;padding:11px;border-radius:7px;margin:5px 0}
+.danger{background:#a52828;color:white;border:0;padding:11px;border-radius:7px;margin:5px 0}
 .hidden{display:none!important}
-.status{padding:12px;border-radius:7px;background:#e7eff9;margin:10px 0}
+.status{padding:12px;border-radius:7px;background:#e7eff9;margin:10px 0;line-height:1.6}
 .material{background:white;padding:15px;border-radius:9px;margin:12px 0;border:1px solid #ddd}
 .contact{text-align:center;background:#e7eff9;padding:30px}
 footer{text-align:center;background:#102b50;color:white;padding:25px}
 #message{white-space:pre-wrap;color:#1769aa;font-size:14px}
+.payment-box{background:#fff8e5;border:1px solid #ffc857;padding:18px;border-radius:10px;margin:15px 0;line-height:1.7}
+.payment-item{background:#f8fafc;padding:14px;border:1px solid #ddd;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.small{font-size:13px;color:#64748b}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -91,10 +97,38 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 <div id="dashboard" class="panel hidden">
 <h2>Student Dashboard</h2>
 <p id="welcome"></p>
+
 <div id="membership" class="status"></div>
+
+<div id="paymentArea" class="hidden">
+<h3>Membership Payment</h3>
+
+<div class="payment-box">
+<strong>Membership fee: KES 200</strong><br>
+Payment method: M-Pesa Send Money<br>
+Send money to: <strong>0140505506</strong><br>
+Account name: Check the recipient name before confirming payment.
+</div>
+
+<p>After making payment, enter the phone number used and your M-Pesa transaction code below.</p>
+
+<input id="senderPhone" placeholder="M-Pesa phone number used">
+<input id="mpesaCode" placeholder="M-Pesa transaction code">
+
+<button class="action" onclick="submitPayment()">SUBMIT PAYMENT</button>
+<p id="paymentMessage"></p>
+
+<h3>My Payment History</h3>
+<button class="secondary" onclick="loadPayments()">Refresh Payment Status</button>
+<div id="paymentHistory"></div>
+</div>
+
+<div id="adminArea"></div>
+
+<h3>Learning Library</h3>
 <button class="secondary" onclick="loadLibrary()">Refresh Learning Library</button>
 <div id="library"></div>
-<div id="adminArea"></div>
+
 <button class="action" onclick="logout()">LOG OUT</button>
 </div>
 </section>
@@ -126,9 +160,20 @@ SUPABASE_KEY
 );
 
 let currentProfile = null;
+let currentUser = null;
 
 function message(text){
 document.getElementById('message').textContent=text;
+}
+
+function paymentMessage(text){
+document.getElementById('paymentMessage').textContent=text;
+}
+
+function makeElement(tag,text){
+const el=document.createElement(tag);
+el.textContent=text;
+return el;
 }
 
 window.register = async function(){
@@ -160,7 +205,7 @@ return;
 }
 
 if(data.session){
-message('Registration successful! Loading your dashboard...');
+message('Registration successful!');
 await showDashboard(data.session.user);
 }else{
 message('Registration submitted. Check your email to confirm your account, then log in.');
@@ -191,11 +236,16 @@ await showDashboard(data.user);
 };
 
 async function showDashboard(user){
+currentUser=user;
+
 document.getElementById('authArea').classList.add('hidden');
 document.getElementById('dashboard').classList.remove('hidden');
 
 document.getElementById('welcome').textContent=
 'Welcome, '+(user.user_metadata?.full_name || user.email);
+
+document.getElementById('library').textContent='Loading...';
+document.getElementById('adminArea').replaceChildren();
 
 const {data,error}=await supabase
 .from('profiles')
@@ -205,7 +255,7 @@ const {data,error}=await supabase
 
 if(error){
 document.getElementById('membership').textContent=
-'Account loaded. Profile information could not be retrieved: '+error.message;
+'Profile information could not be retrieved: '+error.message;
 return;
 }
 
@@ -220,26 +270,198 @@ return;
 document.getElementById('welcome').textContent=
 'Welcome, '+(data.full_name || user.email);
 
-document.getElementById('membership').textContent=
-data.is_admin ? 'Administrator account' :
-data.membership_active ? 'Active membership' :
-'Membership inactive. Contact us for membership activation.';
+const active=data.membership_active===true;
+const admin=data.is_admin===true;
 
-if(data.is_admin){
-document.getElementById('adminArea').innerHTML=
-'<div class="status"><h3>Administrator</h3><p>Your administrator account is recognized.</p></div>';
+document.getElementById('membership').textContent=
+admin ? 'Administrator account' :
+active ? 'Your membership is ACTIVE. You can access the learning library.' :
+'Your membership is INACTIVE. Pay KES 200 and submit your M-Pesa transaction code for verification.';
+
+document.getElementById('paymentArea').classList.toggle('hidden',active || admin);
+
+if(!active && !admin){
+await loadPayments();
+}
+
+if(admin){
+await loadAdminPayments();
 }
 
 await loadLibrary();
 }
 
+window.submitPayment=async function(){
+if(!currentUser){
+paymentMessage('Please log in first.');
+return;
+}
+
+const phone=document.getElementById('senderPhone').value.trim();
+const code=document.getElementById('mpesaCode').value.trim();
+
+if(!phone || !code){
+paymentMessage('Enter your M-Pesa phone number and transaction code.');
+return;
+}
+
+if(code.length<8){
+paymentMessage('Please check your M-Pesa transaction code.');
+return;
+}
+
+paymentMessage('Submitting payment...');
+
+const {data,error}=await supabase.rpc(
+'submit_membership_payment',
+{
+p_sender_phone:phone,
+p_mpesa_code:code
+}
+);
+
+if(error){
+paymentMessage('Submission failed: '+error.message);
+return;
+}
+
+paymentMessage(data || 'Payment submitted for verification.');
+
+document.getElementById('mpesaCode').value='';
+await loadPayments();
+};
+
+window.loadPayments=async function(){
+const output=document.getElementById('paymentHistory');
+
+if(!currentUser)return;
+
+output.textContent='Loading payment history...';
+
+const {data,error}=await supabase
+.from('payments')
+.select('id,amount,sender_phone,mpesa_code,status,created_at')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false});
+
+if(error){
+output.textContent='Could not load payment history: '+error.message;
+return;
+}
+
+output.replaceChildren();
+
+if(!data || data.length===0){
+output.textContent='No payment submissions yet.';
+return;
+}
+
+for(const payment of data){
+const box=document.createElement('div');
+box.className='payment-item';
+
+box.appendChild(makeElement('strong','KES '+payment.amount));
+box.appendChild(makeElement('p','Transaction: '+payment.mpesa_code));
+box.appendChild(makeElement('p','Status: '+String(payment.status).toUpperCase()));
+box.appendChild(makeElement('p','Phone: '+payment.sender_phone));
+output.appendChild(box);
+}
+};
+
+async function loadAdminPayments(){
+const output=document.getElementById('adminArea');
+output.replaceChildren();
+
+const heading=makeElement('h3','Administrator Dashboard');
+output.appendChild(heading);
+
+const refresh=document.createElement('button');
+refresh.className='secondary';
+refresh.textContent='Refresh Payment Requests';
+refresh.onclick=loadAdminPayments;
+output.appendChild(refresh);
+
+const list=document.createElement('div');
+list.textContent='Loading payment requests...';
+output.appendChild(list);
+
+const {data,error}=await supabase
+.from('payments')
+.select('id,user_id,amount,sender_phone,mpesa_code,status,created_at')
+.order('created_at',{ascending:false});
+
+if(error){
+list.textContent='Could not load payments: '+error.message;
+return;
+}
+
+list.replaceChildren();
+
+if(!data || data.length===0){
+list.textContent='No payment requests found.';
+return;
+}
+
+for(const payment of data){
+const box=document.createElement('div');
+box.className='payment-item';
+
+box.appendChild(makeElement('strong','Payment: KES '+payment.amount));
+box.appendChild(makeElement('p','Student ID: '+payment.user_id));
+box.appendChild(makeElement('p','Phone: '+payment.sender_phone));
+box.appendChild(makeElement('p','M-Pesa code: '+payment.mpesa_code));
+box.appendChild(makeElement('p','Status: '+String(payment.status).toUpperCase()));
+
+if(payment.status==='pending'){
+const approve=document.createElement('button');
+approve.className='action';
+approve.textContent='APPROVE PAYMENT';
+approve.onclick=()=>reviewPayment(payment.id,'approve');
+
+const reject=document.createElement('button');
+reject.className='danger';
+reject.textContent='REJECT PAYMENT';
+reject.onclick=()=>reviewPayment(payment.id,'reject');
+
+box.append(approve,reject);
+}
+
+list.appendChild(box);
+}
+}
+
+async function reviewPayment(id,action){
+const approved=action==='approve';
+
+if(!confirm(approved ?
+'Have you verified this payment in M-Pesa? Approve membership?' :
+'Are you sure you want to reject this payment?')){
+return;
+}
+
+const functionName=approved ? 'approve_payment' : 'reject_payment';
+
+const {data,error}=await supabase.rpc(functionName,{
+payment_id:id
+});
+
+if(error){
+alert('Action failed: '+error.message);
+return;
+}
+
+alert(data || 'Payment updated successfully.');
+
+await loadAdminPayments();
+}
+
 window.loadLibrary=async function(){
 const output=document.getElementById('library');
-output.innerHTML='<p>Loading learning materials...</p>';
+output.textContent='Loading learning materials...';
 
 if(!currentProfile ||
 (!currentProfile.membership_active && !currentProfile.is_admin)){
-output.innerHTML='<p>Active membership is required to access learning materials.</p>';
+output.textContent='Active membership is required to access learning materials.';
 return;
 }
 
@@ -249,29 +471,24 @@ const {data,error}=await supabase
 .order('title');
 
 if(error){
-output.innerHTML='<p>Library error: '+error.message+'</p>';
+output.textContent='Library error: '+error.message;
 return;
 }
+
+output.replaceChildren();
 
 if(!data || data.length===0){
-output.innerHTML='<p>No learning materials have been uploaded yet.</p>';
+output.textContent='No learning materials have been uploaded yet.';
 return;
 }
-
-output.innerHTML='';
 
 for(const item of data){
 const div=document.createElement('div');
 div.className='material';
 
-const title=document.createElement('h3');
-title.textContent=item.title;
-
-const category=document.createElement('p');
-category.textContent=item.category || 'Learning material';
-
-const description=document.createElement('p');
-description.textContent=item.description || '';
+const title=makeElement('h3',item.title);
+const category=makeElement('p',item.category || 'Learning material');
+const description=makeElement('p',item.description || '');
 
 const download=document.createElement('button');
 download.className='action';
@@ -303,8 +520,12 @@ output.appendChild(div);
 window.logout=async function(){
 await supabase.auth.signOut();
 currentProfile=null;
+currentUser=null;
+
 document.getElementById('dashboard').classList.add('hidden');
 document.getElementById('authArea').classList.remove('hidden');
+document.getElementById('paymentArea').classList.add('hidden');
+
 message('You have logged out.');
 };
 
@@ -317,6 +538,7 @@ await showDashboard(session.user);
 supabase.auth.onAuthStateChange((event,session)=>{
 if(event==='SIGNED_OUT'){
 currentProfile=null;
+currentUser=null;
 document.getElementById('dashboard').classList.add('hidden');
 document.getElementById('authArea').classList.remove('hidden');
 }
