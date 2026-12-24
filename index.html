@@ -38,7 +38,21 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 .payment-box{background:#fff8e5;border:1px solid #ffc857;padding:18px;border-radius:10px;margin:15px 0;line-height:1.7}
 .payment-item{background:#f8fafc;padding:14px;border:1px solid #ddd;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .small{font-size:13px;color:#64748b}
-</style>
+
+/* SOMA SMART WORLD BOOKSTORE DESIGN */
+.bookstore-hero{background:linear-gradient(120deg,#071a35ee,#102b50cc),url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1400") center/cover;color:white;text-align:center;padding:75px 20px;border-radius:0 0 20px 20px}
+.bookstore-hero h1{font-size:clamp(30px,5vw,48px);margin:10px}
+.bookstore-hero p{font-size:17px;line-height:1.7;max-width:650px;margin:15px auto 25px}
+.book-category{background:white;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #0002;transition:transform .2s}
+.book-category:hover{transform:translateY(-5px)}
+.book-category img{width:100%;height:170px;object-fit:cover;display:block}
+.book-category-content{padding:17px;text-align:center}
+.book-category h3{color:#102b50;margin:5px}
+.book-category p{color:#64748b;font-size:14px;line-height:1.5}
+.store-heading{text-align:center;color:#102b50;margin:35px 0 8px}
+.store-subheading{text-align:center;color:#64748b;margin:0 0 22px}
+@media(max-width:600px){.bookstore-hero{padding:50px 15px}.book-category img{height:145px}}
+\n</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a35">
 <link rel="apple-touch-icon" href="logo.png">
@@ -57,26 +71,56 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 </nav>
 </header>
 
-<div class="hero" id="home">
-<h1>Learn. Read. Grow.</h1>
-<p>Your digital destination for educational materials, revision papers, novels and inspiring stories.</p>
-<a class="btn" href="#books">Explore Library</a>
+
+<div class="bookstore-hero" id="home">
+<h1>Welcome to SOMA SMART WORLD</h1>
+<p>Discover a world of knowledge. Explore textbooks, revision materials, storybooks and exciting novels for every reader.</p>
+<a class="btn" href="#books">EXPLORE OUR BOOKSTORE</a>
 </div>
 
 <section id="about">
-<h2>Welcome to SOMA SMART WORLD</h2>
-<p class="intro">Quality educational resources and exciting reading materials. Learn anywhere, anytime.</p>
+<h2>Your Digital Bookstore</h2>
+<p class="intro">Learn. Read. Grow. Quality learning resources and inspiring stories, all in one place.</p>
 </section>
 
 <section id="books">
-<h2>Explore Our Library</h2>
+<h2 class="store-heading">Explore Our Book Categories</h2>
+<p class="store-subheading">Find the right books for your learning journey.</p>
 <div class="grid">
-<div class="card"><div class="emoji">🎓</div><h3>University Revision</h3><p>Notes and revision papers.</p></div>
-<div class="card"><div class="emoji">📚</div><h3>High School</h3><p>Study notes and revision resources.</p></div>
-<div class="card"><div class="emoji">📖</div><h3>Novels & Stories</h3><p>Exciting reading materials.</p></div>
-<div class="card"><div class="emoji">💡</div><h3>Educational Resources</h3><p>Useful learning materials.</p></div>
+
+<div class="book-category">
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700" alt="Primary school learning">
+<div class="book-category-content"><h3>Primary School</h3><p>Learning materials and books for young learners.</p></div>
+</div>
+
+<div class="book-category">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700" alt="High school education">
+<div class="book-category-content"><h3>High School</h3><p>Notes, textbooks and revision resources.</p></div>
+</div>
+
+<div class="book-category">
+<img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=700" alt="University books">
+<div class="book-category-content"><h3>University</h3><p>Academic notes, textbooks and past papers.</p></div>
+</div>
+
+<div class="book-category">
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700" alt="TVET study materials">
+<div class="book-category-content"><h3>TVET</h3><p>Technical courses, study notes and revision.</p></div>
+</div>
+
+<div class="book-category">
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700" alt="Storybooks">
+<div class="book-category-content"><h3>Storybooks</h3><p>Interesting stories for readers of all ages.</p></div>
+</div>
+
+<div class="book-category">
+<img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700" alt="Novels">
+<div class="book-category-content"><h3>Novels</h3><p>Discover exciting fictional worlds and adventures.</p></div>
+</div>
+
 </div>
 </section>
+
 
 <section id="account">
 <h2>Student Account</h2>
@@ -399,7 +443,7 @@ categoryInput.appendChild(option);
 });
 
 const groupInput=document.createElement('select');
-['University','High School','TVET'].forEach(function(value){
+['Primary School','High School','University','TVET','Storybooks','Novels'].forEach(function(value){
 const option=document.createElement('option');
 option.value=value;
 option.textContent=value;
@@ -597,7 +641,7 @@ return;
 
 output.replaceChildren();
 
-const groups=['University','High School','TVET'];
+const groups=['Primary School','High School','University','TVET','Storybooks','Novels'];
 const heading=makeElement('h3','Choose Your Learning Group');
 output.appendChild(heading);
 
