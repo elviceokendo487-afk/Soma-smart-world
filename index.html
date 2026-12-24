@@ -52,7 +52,14 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 .store-heading{text-align:center;color:#102b50;margin:35px 0 8px}
 .store-subheading{text-align:center;color:#64748b;margin:0 0 22px}
 @media(max-width:600px){.bookstore-hero{padding:50px 15px}.book-category img{height:145px}}
-\n</style>
+\n
+.support-bar{background:#fff8e5;padding:15px;text-align:center;border-bottom:2px solid #ffc857}
+.support-bar h3{color:#102b50;margin:5px 0 12px}
+.support-people{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.support-people a{background:#102b50;color:white;text-decoration:none;padding:12px 18px;border-radius:9px;display:flex;flex-direction:column;gap:5px}
+.support-people span{font-size:13px;color:#ffc857}
+
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a35">
 <link rel="apple-touch-icon" href="logo.png">
@@ -71,6 +78,21 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 </nav>
 </header>
 
+
+
+<div class="support-bar">
+  <h3>NEED HELP? CONTACT OUR SUPPORT TEAM</h3>
+  <div class="support-people">
+    <a href="https://wa.me/254759316546" target="_blank">
+      <strong>Madam Dorcas Khaoma</strong>
+      <span>0759 316 546 · WhatsApp Support</span>
+    </a>
+    <a href="https://wa.me/254796180193" target="_blank">
+      <strong>Mr Elvice Okendo</strong>
+      <span>0796 180 193 · WhatsApp Support</span>
+    </a>
+  </div>
+</div>
 
 <div class="bookstore-hero" id="home">
 <h1>Welcome to SOMA SMART WORLD</h1>
@@ -122,6 +144,14 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 </section>
 
 
+
+<section id="featured-books">
+<h2 class="store-heading">📚 Featured Books & Learning Materials</h2>
+<p class="store-subheading">Discover the latest books and learning resources available in our library.</p>
+<div id="featuredBooks" class="grid">
+<div class="card">Loading available books... Please wait.</div>
+</div>
+</section>
 <section id="account">
 <h2>Student Account</h2>
 
@@ -218,6 +248,44 @@ const supabase = createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
+
+// Load public book previews
+async function loadFeaturedBooks(){
+  const box = document.getElementById('featuredBooks');
+  if(!box) return;
+
+  box.textContent = 'Loading available books...';
+
+  const {data, error} = await supabase.rpc('get_public_book_previews');
+
+  if(error){
+    console.error('Featured books error:', error);
+    box.textContent = 'Featured books are temporarily unavailable.';
+    return;
+  }
+
+  box.replaceChildren();
+
+  if(!data || data.length === 0){
+    box.textContent = 'New books are coming soon. Please check back.';
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.append(
+      makeElement('h3', item.title || 'Untitled'),
+      makeElement('p', item.group_name || 'Learning material'),
+      makeElement('p', item.category || 'Book'),
+      makeElement('p', item.description || 'Explore this learning resource.')
+    );
+    box.appendChild(card);
+  });
+}
+
+loadFeaturedBooks();
+
 
 let currentProfile = null;
 let currentUser = null;
