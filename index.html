@@ -39,6 +39,9 @@ footer{text-align:center;background:#102b50;color:white;padding:25px}
 .payment-item{background:#f8fafc;padding:14px;border:1px solid #ddd;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .small{font-size:13px;color:#64748b}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071a35">
+<link rel="apple-touch-icon" href="logo.png">
 </head>
 
 <body>
@@ -700,5 +703,14 @@ document.getElementById('authArea').classList.remove('hidden');
 });
 </script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("SOMA SMART WORLD app ready"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
 </body>
 </html>
