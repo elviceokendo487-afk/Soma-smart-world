@@ -395,6 +395,14 @@ option.textContent=value;
 categoryInput.appendChild(option);
 });
 
+const groupInput=document.createElement('select');
+['University','High School','TVET'].forEach(function(value){
+const option=document.createElement('option');
+option.value=value;
+option.textContent=value;
+groupInput.appendChild(option);
+});
+
 const descriptionInput=document.createElement('input');
 descriptionInput.placeholder='Short description';
 
@@ -411,6 +419,7 @@ const uploadMessage=document.createElement('p');
 
 panel.append(
 titleInput,
+groupInput,
 categoryInput,
 descriptionInput,
 fileInput,
@@ -459,6 +468,7 @@ const {error:insertError}=await supabase
 .from('library_items')
 .insert({
 title:title,
+group_name:groupInput.value,
 category:categoryInput.value,
 description:descriptionInput.value.trim(),
 storage_path:storagePath
@@ -573,7 +583,7 @@ return;
 
 const {data,error}=await supabase
 .from('library_items')
-.select('id,title,category,description,storage_path')
+.select('id,title,category,description,storage_path,group_name')
 .order('title');
 
 if(error){
@@ -581,14 +591,49 @@ output.textContent='Library error: '+error.message;
 return;
 }
 
+
 output.replaceChildren();
 
-if(!data || data.length===0){
-output.textContent='No learning materials have been uploaded yet.';
+const groups=['University','High School','TVET'];
+const heading=makeElement('h3','Choose Your Learning Group');
+output.appendChild(heading);
+
+function showGroups(){
+output.replaceChildren();
+output.appendChild(heading);
+
+groups.forEach(group=>{
+const button=document.createElement('button');
+button.className='action';
+button.textContent=group+' 📚';
+button.style.display='block';
+button.style.width='100%';
+button.style.margin='10px 0';
+
+button.onclick=()=>showMaterials(group);
+output.appendChild(button);
+});
+}
+
+async function showMaterials(group){
+output.replaceChildren();
+
+const back=document.createElement('button');
+back.className='action';
+back.textContent='← BACK TO GROUPS';
+back.onclick=showGroups;
+output.appendChild(back);
+
+output.appendChild(makeElement('h3',group+' Learning Materials'));
+
+const materials=data.filter(item=>item.group_name===group);
+
+if(materials.length===0){
+output.appendChild(makeElement('p','No materials available in this group yet.'));
 return;
 }
 
-for(const item of data){
+for(const item of materials){
 const div=document.createElement('div');
 div.className='material';
 
@@ -621,6 +666,10 @@ window.open(link.signedUrl,'_blank');
 div.append(title,category,description,download);
 output.appendChild(div);
 }
+}
+
+showGroups();
+
 };
 
 window.logout=async function(){
