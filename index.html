@@ -918,29 +918,79 @@ const title=makeElement('h3',item.title);
 const category=makeElement('p',item.category || 'Learning material');
 const description=makeElement('p',item.description || '');
 
-const download=document.createElement('button');
-download.className='action';
-download.textContent='DOWNLOAD MATERIAL';
 
-download.onclick=async()=>{
+const readButton=document.createElement('button');
+readButton.className='action';
+readButton.textContent='📖 READ ONLINE';
+
+readButton.onclick=async()=>{
 if(!item.storage_path){
 alert('File path is not available.');
 return;
 }
 
+readButton.disabled=true;
+readButton.textContent='OPENING READER...';
+
+try {
 const {data:link,error}=await supabase.storage
 .from('learning-library')
-.createSignedUrl(item.storage_path,300);
+.createSignedUrl(item.storage_path,3600);
 
-if(error){
-alert(error.message);
+if(error || !link){
+alert(error?.message || 'Unable to open this material.');
 return;
 }
 
-window.open(link.signedUrl,'_blank');
+const overlay=document.createElement('div');
+overlay.style.cssText='position:fixed;inset:0;z-index:999999;background:#101827;display:flex;flex-direction:column;';
+
+const toolbar=document.createElement('div');
+toolbar.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#102b50;color:white;';
+
+const heading=document.createElement('strong');
+heading.textContent=item.title;
+
+const close=document.createElement('button');
+close.textContent='✕ CLOSE';
+close.style.cssText='background:#ffc857;color:#102b50;border:0;padding:12px;border-radius:8px;font-weight:bold;';
+
+const frame=document.createElement('iframe');
+frame.src=link.signedUrl;
+frame.title='SOMA SMART WORLD Online Reader';
+frame.style.cssText='width:100%;flex:1;min-height:0;border:0;background:white;';
+frame.setAttribute('allowfullscreen','');
+
+toolbar.append(heading,close);
+overlay.append(toolbar,frame);
+
+const previousOverflow=document.body.style.overflow;
+document.body.style.overflow='hidden';
+document.body.appendChild(overlay);
+
+function closeReader(){
+overlay.remove();
+document.body.style.overflow=previousOverflow;
+document.removeEventListener('keydown',escapeReader);
+}
+
+function escapeReader(event){
+if(event.key==='Escape') closeReader();
+}
+
+close.onclick=closeReader;
+document.addEventListener('keydown',escapeReader);
+
+} catch(error) {
+alert('Unable to open reader: '+error.message);
+} finally {
+readButton.disabled=false;
+readButton.textContent='📖 READ ONLINE';
+}
 };
 
-div.append(title,category,description,download);
+div.append(title,category,description,readButton);
+
 output.appendChild(div);
 }
 }
