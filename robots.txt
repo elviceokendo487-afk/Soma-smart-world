@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elviceokendo487-afk.github.io/Soma-smart-world/sitemap.xml
