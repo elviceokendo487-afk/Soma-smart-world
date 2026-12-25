@@ -716,7 +716,9 @@ progressBar.value=0;
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
 const storagePath=currentUser.id+'/'+Date.now()+'-'+safeName;
 
-const upload=new tus.Upload(file,{
+let upload;
+try {
+upload=new tus.Upload(file,{
 endpoint:SUPABASE_URL+'/storage/v1/upload/resumable',
 retryDelays:[0,3000,5000,10000,20000],
 chunkSize:6*1024*1024,
@@ -778,6 +780,11 @@ uploadButton.disabled=false;
 }
 }
 });
+} catch(error) {
+uploadMessage.textContent='Upload initialization failed: '+error.message;
+uploadButton.disabled=false;
+return;
+}
 
 upload.findPreviousUploads().then(function(previousUploads){
 if(previousUploads.length>0){
