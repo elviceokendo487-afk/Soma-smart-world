@@ -612,7 +612,198 @@ output.replaceChildren();
 const heading=makeElement('h3','Administrator Dashboard');
 output.appendChild(heading);
 
-// ADMIN LEARNING MATERIAL UPLOAD
+
+  // SOMA_ACADEMIC_MANAGER
+  const academicPanel=document.createElement('div');
+  academicPanel.className='panel';
+  academicPanel.appendChild(makeElement('h3','Manage Academic Structure'));
+
+  const academicMessage=document.createElement('p');
+  academicPanel.appendChild(academicMessage);
+
+  const academicGroup=document.createElement('select');
+  const academicLevel=document.createElement('select');
+  const academicCourse=document.createElement('select');
+
+  const levelName=document.createElement('input');
+  levelName.placeholder='New level e.g. Year 1, Form 1, Level 1';
+
+  const courseName=document.createElement('input');
+  courseName.placeholder='New course name';
+
+  const unitName=document.createElement('input');
+  unitName.placeholder='New unit name';
+
+  const unitCode=document.createElement('input');
+  unitCode.placeholder='Unit code (optional)';
+
+  function academicButton(label,action){
+    const b=document.createElement('button');
+    b.className='action';
+    b.textContent=label;
+    b.style.margin='6px 4px';
+    b.onclick=action;
+    return b;
+  }
+
+  function fillAcademicSelect(select,rows,placeholder){
+    select.replaceChildren();
+    const first=document.createElement('option');
+    first.value='';
+    first.textContent=placeholder;
+    select.appendChild(first);
+    rows.forEach(row=>{
+      const option=document.createElement('option');
+      option.value=row.id;
+      option.textContent=row.name;
+      select.appendChild(option);
+    });
+  }
+
+  let academicLevels=[];
+
+  async function refreshAcademicGroups(){
+    const {data,error}=await supabase
+      .from('academic_groups')
+      .select('id,name')
+      .order('name');
+
+    if(error){
+      academicMessage.textContent='Could not load groups: '+error.message;
+      return;
+    }
+
+    fillAcademicSelect(academicGroup,data||[],'Choose academic group');
+    await refreshAcademicLevels();
+  }
+
+  async function refreshAcademicLevels(){
+    fillAcademicSelect(academicLevel,[],'Choose level');
+    fillAcademicSelect(academicCourse,[],'Choose course');
+
+    if(!academicGroup.value)return;
+
+    const {data,error}=await supabase
+      .from('academic_levels')
+      .select('id,name,sort_order')
+      .eq('group_id',academicGroup.value)
+      .order('sort_order');
+
+    if(error){
+      academicMessage.textContent='Could not load levels: '+error.message;
+      return;
+    }
+
+    academicLevels=data||[];
+    fillAcademicSelect(academicLevel,academicLevels,'Choose level');
+  }
+
+  async function refreshAcademicCourses(){
+    fillAcademicSelect(academicCourse,[],'Choose course');
+    if(!academicLevel.value)return;
+
+    const {data,error}=await supabase
+      .from('academic_courses')
+      .select('id,name')
+      .eq('level_id',academicLevel.value)
+      .order('name');
+
+    if(error){
+      academicMessage.textContent='Could not load courses: '+error.message;
+      return;
+    }
+
+    fillAcademicSelect(academicCourse,data||[],'Choose course');
+  }
+
+  academicGroup.onchange=refreshAcademicLevels;
+  academicLevel.onchange=refreshAcademicCourses;
+
+  academicPanel.append(
+    makeElement('p','1. Select a group'),
+    academicGroup,
+    makeElement('p','2. Add an academic level'),
+    levelName,
+    academicButton('ADD LEVEL',async()=>{
+      if(!academicGroup.value || !levelName.value.trim()){
+        academicMessage.textContent='Choose a group and enter a level name.';
+        return;
+      }
+
+      const {error}=await supabase.from('academic_levels').insert({
+        group_id:academicGroup.value,
+        name:levelName.value.trim(),
+        sort_order:academicLevels.length+1
+      });
+
+      if(error){
+        academicMessage.textContent='Level could not be added: '+error.message;
+        return;
+      }
+
+      levelName.value='';
+      academicMessage.textContent='Level added successfully.';
+      await refreshAcademicLevels();
+    }),
+    makeElement('p','3. Select a level'),
+    academicLevel,
+    makeElement('p','4. Add a course'),
+    courseName,
+    academicButton('ADD COURSE',async()=>{
+      if(!academicLevel.value || !courseName.value.trim()){
+        academicMessage.textContent='Choose a level and enter a course name.';
+        return;
+      }
+
+      const {error}=await supabase.from('academic_courses').insert({
+        level_id:academicLevel.value,
+        name:courseName.value.trim()
+      });
+
+      if(error){
+        academicMessage.textContent='Course could not be added: '+error.message;
+        return;
+      }
+
+      courseName.value='';
+      academicMessage.textContent='Course added successfully.';
+      await refreshAcademicCourses();
+    }),
+    makeElement('p','5. Select a course'),
+    academicCourse,
+    makeElement('p','6. Add a unit'),
+    unitName,
+    unitCode,
+    academicButton('ADD UNIT',async()=>{
+      if(!academicCourse.value || !unitName.value.trim()){
+        academicMessage.textContent='Choose a course and enter a unit name.';
+        return;
+      }
+
+      const {error}=await supabase.from('academic_units').insert({
+        course_id:academicCourse.value,
+        name:unitName.value.trim(),
+        code:unitCode.value.trim()||null
+      });
+
+      if(error){
+        academicMessage.textContent='Unit could not be added: '+error.message;
+        return;
+      }
+
+      unitName.value='';
+      unitCode.value='';
+      academicMessage.textContent='Unit added successfully.';
+    }),
+    academicButton('REFRESH GROUPS',refreshAcademicGroups)
+  );
+
+  output.appendChild(academicPanel);
+  refreshAcademicGroups().catch(error=>{
+    academicMessage.textContent='Academic manager error: '+error.message;
+  });
+
+  // ADMIN LEARNING MATERIAL UPLOAD
 const panel=document.createElement('div');
 panel.className='panel';
 
@@ -631,14 +822,82 @@ option.textContent=value;
 categoryInput.appendChild(option);
 });
 
-const groupInput=document.createElement('select');
-['Primary School','High School','University','TVET','Storybooks','Novels'].forEach(function(value){
-const option=document.createElement('option');
-option.value=value;
-option.textContent=value;
-groupInput.appendChild(option);
-});
 
+const groupInput=document.createElement('select');
+const academicLevelInput=document.createElement('select');
+const academicCourseInput=document.createElement('select');
+const academicUnitInput=document.createElement('select');
+
+function resetAcademicUploadSelect(select,label){
+ select.replaceChildren();
+ const option=document.createElement('option');
+ option.value='';
+ option.textContent=label;
+ select.appendChild(option);
+}
+
+async function loadAcademicUploadGroups(){
+ resetAcademicUploadSelect(groupInput,'Choose academic group');
+ const {data,error}=await supabase.from('academic_groups').select('id,name').order('name');
+ if(error){uploadMessage.textContent=error.message;return;}
+ (data||[]).forEach(row=>{
+  const option=document.createElement('option');
+  option.value=row.name;
+  option.textContent=row.name;
+  groupInput.appendChild(option);
+ });
+}
+
+async function loadAcademicUploadLevels(){
+ resetAcademicUploadSelect(academicLevelInput,'Choose level');
+ resetAcademicUploadSelect(academicCourseInput,'Choose course');
+ resetAcademicUploadSelect(academicUnitInput,'Choose unit');
+ if(!groupInput.value)return;
+ const {data:g,error:ge}=await supabase.from('academic_groups').select('id').eq('name',groupInput.value).single();
+ if(ge){uploadMessage.textContent=ge.message;return;}
+ const {data,error}=await supabase.from('academic_levels').select('id,name').eq('group_id',g.id).order('sort_order');
+ if(error){uploadMessage.textContent=error.message;return;}
+ (data||[]).forEach(row=>{
+  const option=document.createElement('option');
+  option.value=row.id;option.textContent=row.name;
+  academicLevelInput.appendChild(option);
+ });
+}
+
+async function loadAcademicUploadCourses(){
+ resetAcademicUploadSelect(academicCourseInput,'Choose course');
+ resetAcademicUploadSelect(academicUnitInput,'Choose unit');
+ if(!academicLevelInput.value)return;
+ const {data,error}=await supabase.from('academic_courses').select('id,name').eq('level_id',academicLevelInput.value).order('name');
+ if(error){uploadMessage.textContent=error.message;return;}
+ (data||[]).forEach(row=>{
+  const option=document.createElement('option');
+  option.value=row.id;option.textContent=row.name;
+  academicCourseInput.appendChild(option);
+ });
+}
+
+async function loadAcademicUploadUnits(){
+ resetAcademicUploadSelect(academicUnitInput,'Choose unit');
+ if(!academicCourseInput.value)return;
+ const {data,error}=await supabase.from('academic_units').select('id,name,code').eq('course_id',academicCourseInput.value).order('name');
+ if(error){uploadMessage.textContent=error.message;return;}
+ (data||[]).forEach(row=>{
+  const option=document.createElement('option');
+  option.value=row.id;
+  option.textContent=row.code?row.name+' ('+row.code+')':row.name;
+  academicUnitInput.appendChild(option);
+ });
+}
+
+groupInput.onchange=loadAcademicUploadLevels;
+academicLevelInput.onchange=loadAcademicUploadCourses;
+academicCourseInput.onchange=loadAcademicUploadUnits;
+
+resetAcademicUploadSelect(groupInput,'Loading groups...');
+resetAcademicUploadSelect(academicLevelInput,'Choose level');
+resetAcademicUploadSelect(academicCourseInput,'Choose course');
+resetAcademicUploadSelect(academicUnitInput,'Choose unit');
 const descriptionInput=document.createElement('input');
 descriptionInput.placeholder='Short description';
 
@@ -656,6 +915,9 @@ const uploadMessage=document.createElement('p');
 panel.append(
 titleInput,
 groupInput,
+academicLevelInput,
+academicCourseInput,
+academicUnitInput,
 categoryInput,
 descriptionInput,
 fileInput,
@@ -664,6 +926,11 @@ uploadMessage
 );
 
 output.appendChild(panel);
+loadAcademicUploadGroups().catch(error=>{
+ console.error('Academic groups loading failed:',error);
+ uploadMessage.textContent='Could not load academic groups: '+error.message;
+});
+
 
 uploadButton.onclick=async function(){
 const title=titleInput.value.trim();
@@ -753,6 +1020,9 @@ const {error:insertError}=await supabase
 .insert({
 title:title,
 group_name:groupInput.value,
+academic_level_id:academicLevelInput.value||null,
+academic_course_id:academicCourseInput.value||null,
+academic_unit_id:academicUnitInput.value||null,
 category:categoryInput.value,
 description:descriptionInput.value.trim(),
 storage_path:storagePath
@@ -889,7 +1159,7 @@ return;
 
 const {data,error}=await supabase
 .from('library_items')
-.select('id,title,category,description,storage_path,group_name')
+.select('id,title,category,description,storage_path,group_name,academic_level_id,academic_course_id,academic_unit_id')
 .order('title');
 
 if(error){
@@ -900,28 +1170,67 @@ return;
 
 output.replaceChildren();
 
-const groups=['Primary School','High School','University','TVET','Storybooks','Novels'];
-const heading=makeElement('h3','Choose Your Learning Group');
-output.appendChild(heading);
+const heading=makeElement('h3','Find Your Course and Learning Materials');
+const search=document.createElement('input');
+search.type='search';
+search.placeholder='Search your course, grade or level...';
+search.style.width='100%';
+const results=document.createElement('div');
+const academicSearchMessage=makeElement('p','Search for your course to get started.');
 
-function showGroups(){
-output.replaceChildren();
-output.appendChild(heading);
-
-groups.forEach(group=>{
-const button=document.createElement('button');
-button.className='action';
-button.textContent=group+' 📚';
-button.style.display='block';
-button.style.width='100%';
-button.style.margin='10px 0';
-
-button.onclick=()=>showMaterials(group);
-output.appendChild(button);
-});
+async function searchAcademicCourses(){
+ const term=search.value.trim().toLowerCase();
+ results.replaceChildren();
+ if(!term){academicSearchMessage.textContent='Enter your course, grade or level.';return;}
+ academicSearchMessage.textContent='Searching courses...';
+ const requests=await Promise.all([
+  supabase.from('academic_groups').select('id,name').order('name'),
+  supabase.from('academic_levels').select('id,name,group_id,sort_order').order('sort_order'),
+  supabase.from('academic_courses').select('id,name,level_id').order('name')
+ ]);
+ const error=requests.find(x=>x.error);
+ if(error){academicSearchMessage.textContent='Search error: '+error.error.message;return;}
+ const groupsById=new Map(requests[0].data.map(x=>[x.id,x]));
+ const levelsById=new Map(requests[1].data.map(x=>[x.id,x]));
+ const matches=requests[2].data.map(course=>{
+  const level=levelsById.get(course.level_id);
+  const group=level?groupsById.get(level.group_id):null;
+  return {course,level,group};
+ }).filter(x=>(x.course.name+' '+(x.level?.name||'')+' '+(x.group?.name||'')).toLowerCase().includes(term));
+ academicSearchMessage.textContent=matches.length?matches.length+' matching course(s) found.':'No matching courses found. Add courses through the administrator dashboard.';
+ matches.forEach(match=>{
+  const button=document.createElement('button');
+  button.className='action';button.style.display='block';button.style.width='100%';button.style.margin='10px 0';
+  button.textContent=match.course.name+' — '+(match.level?.name||'')+' — '+(match.group?.name||'');
+  button.onclick=()=>showCourseUnits(match.course,match.level,match.group);
+  results.appendChild(button);
+ });
 }
 
-async function showMaterials(group){
+async function showCourseUnits(course,level,group){
+ output.replaceChildren();
+ const back=document.createElement('button');back.className='action';back.textContent='← BACK TO SEARCH';back.onclick=showGroups;output.appendChild(back);
+ output.appendChild(makeElement('h3',course.name));
+ output.appendChild(makeElement('p',(group?.name||'')+' • '+(level?.name||'')));
+ const response=await supabase.from('academic_units').select('id,name,code').eq('course_id',course.id).order('name');
+ if(response.error){output.appendChild(makeElement('p','Could not load units: '+response.error.message));return;}
+ const all=document.createElement('button');all.className='action';all.textContent='VIEW ALL COURSE MATERIALS';all.onclick=()=>showMaterials(group?.name||'',course.id);output.appendChild(all);
+ if(!response.data.length){output.appendChild(makeElement('p','No units have been added to this course yet.'));return;}
+ output.appendChild(makeElement('h4','Course Units'));
+ response.data.forEach(unit=>{
+  const button=document.createElement('button');button.className='action';button.style.display='block';button.style.width='100%';button.style.margin='8px 0';
+  button.textContent=unit.name+(unit.code?' ('+unit.code+')':'');
+  button.onclick=()=>showMaterials(group?.name||'',course.id,unit.id);output.appendChild(button);
+ });
+}
+
+function showGroups(){
+ output.replaceChildren();
+ output.append(heading,search,academicSearchMessage,results);
+ search.oninput=searchAcademicCourses;
+}
+showGroups();
+async function showMaterials(group,courseId=null,unitId=null){
 output.replaceChildren();
 
 const back=document.createElement('button');
@@ -932,7 +1241,10 @@ output.appendChild(back);
 
 output.appendChild(makeElement('h3',group+' Learning Materials'));
 
-const materials=data.filter(item=>item.group_name===group);
+const materials=data.filter(item=>{
+if(courseId)return item.academic_course_id===courseId&&(!unitId||item.academic_unit_id===unitId);
+return item.group_name===group;
+});
 
 if(materials.length===0){
 output.appendChild(makeElement('p','No materials available in this group yet.'));
