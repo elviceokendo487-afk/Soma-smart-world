@@ -63,6 +63,28 @@ input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5e1;borde
 .hidden{display:none!important}
 .status{padding:12px;border-radius:7px;background:#e7eff9;margin:10px 0;line-height:1.6}
 .material{background:white;padding:15px;border-radius:9px;margin:12px 0;border:1px solid #ddd}
+
+.auto-book-cover{
+  min-height:205px;
+  max-width:280px;
+  margin:0 auto 18px;
+  padding:20px;
+  box-sizing:border-box;
+  border:3px solid #e5bd61;
+  border-radius:12px;
+  background:linear-gradient(145deg,#071a35,#102b50 65%,#b8862b);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+  box-shadow:0 8px 20px #0002;
+}
+.auto-book-cover .cover-brand{font-size:12px;letter-spacing:2px;color:#f4d27a;font-weight:bold}
+.auto-book-cover .cover-icon{font-size:38px}
+.auto-book-cover .cover-title{font-size:19px;color:white;margin:12px 0;overflow-wrap:anywhere}
+.auto-book-cover .cover-meta{font-size:12px;color:#f8e8bd}
+
 .contact{text-align:center;background:#e7eff9;padding:30px}
 footer{text-align:center;background:#102b50;color:white;padding:25px}
 #message{white-space:pre-wrap;color:#1769aa;font-size:14px}
@@ -913,6 +935,28 @@ return;
 for(const item of materials){
 const div=document.createElement('div');
 div.className='material';
+const cover=document.createElement('div');
+cover.className='auto-book-cover';
+
+const coverBrand=document.createElement('div');
+coverBrand.className='cover-brand';
+coverBrand.textContent='SOMA SMART WORLD';
+
+const coverIcon=document.createElement('div');
+coverIcon.className='cover-icon';
+coverIcon.textContent='📚';
+
+const coverTitle=document.createElement('h3');
+coverTitle.className='cover-title';
+coverTitle.textContent=item.title || 'Learning Material';
+
+const coverMeta=document.createElement('div');
+coverMeta.className='cover-meta';
+coverMeta.textContent=(item.group_name || group)+' • '+(item.category || 'Learning Material');
+
+cover.append(coverBrand,coverIcon,coverTitle,coverMeta);
+div.appendChild(cover);
+
 
 const title=makeElement('h3',item.title);
 const category=makeElement('p',item.category || 'Learning material');
