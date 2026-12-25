@@ -261,6 +261,8 @@ Account name: Check the recipient name before confirming payment.
 <script type="module">
 import { createClient } from
 'https://esm.sh/@supabase/supabase-js@2';
+import * as tus from
+'https://esm.sh/tus-js-client@4';
 
 const SUPABASE_URL =
 'https://xqeyjckgpxenbprwmpsj.supabase.co';
@@ -596,27 +598,73 @@ uploadMessage.textContent='Please select a PDF file.';
 return;
 }
 
+const maxSize=50*1024*1024;
+
+if(file.size>maxSize){
+uploadMessage.textContent='File is too large. The Free plan allows up to 50 MB per file.';
+return;
+}
+
 if(!currentUser){
 uploadMessage.textContent='Please log in again.';
 return;
 }
 
+const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+
+if(sessionError || !sessionData.session){
+uploadMessage.textContent='Your session has expired. Please log in again.';
+return;
+}
+
 uploadButton.disabled=true;
-uploadMessage.textContent='Uploading material...';
+uploadMessage.textContent='Preparing upload...';
+
+let progressBar=panel.querySelector('progress');
+
+if(!progressBar){
+progressBar=document.createElement('progress');
+progressBar.max=100;
+progressBar.value=0;
+progressBar.style.width='100%';
+panel.insertBefore(progressBar,uploadMessage.nextSibling);
+}
+
+progressBar.value=0;
 
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
 const storagePath=currentUser.id+'/'+Date.now()+'-'+safeName;
 
-const {error:storageError}=await supabase.storage
-.from('learning-library')
-.upload(storagePath,file,{contentType:'application/pdf'});
-
-if(storageError){
-uploadMessage.textContent='Upload failed: '+storageError.message;
+const upload=new tus.Upload(file,{
+endpoint:SUPABASE_URL+'/storage/v1/upload/resumable',
+retryDelays:[0,3000,5000,10000,20000],
+chunkSize:6*1024*1024,
+uploadDataDuringCreation:true,
+headers:{
+authorization:'Bearer '+sessionData.session.access_token,
+apikey:SUPABASE_KEY,
+'x-upsert':'false'
+},
+metadata:{
+bucketName:'learning-library',
+objectName:storagePath,
+contentType:'application/pdf',
+cacheControl:'3600'
+},
+onError:function(error){
+uploadMessage.textContent='Upload failed: '+error.message;
 uploadButton.disabled=false;
-return;
-}
+},
+onProgress:function(bytesUploaded,bytesTotal){
+const percent=Math.round(bytesUploaded/bytesTotal*100);
+progressBar.value=percent;
+uploadMessage.textContent='Uploading material: '+percent+'%';
+},
+onSuccess:async function(){
+uploadMessage.textContent='Upload complete. Saving material details...';
+progressBar.value=100;
 
+try{
 const {error:insertError}=await supabase
 .from('library_items')
 .insert({
@@ -638,11 +686,28 @@ uploadMessage.textContent='Material uploaded successfully!';
 titleInput.value='';
 descriptionInput.value='';
 fileInput.value='';
+progressBar.value=0;
 uploadButton.disabled=false;
 
 await window.loadLibrary();
-};
 
+}catch(error){
+uploadMessage.textContent='Saving failed: '+error.message;
+uploadButton.disabled=false;
+}
+}
+});
+
+upload.findPreviousUploads().then(function(previousUploads){
+if(previousUploads.length>0){
+upload.resumeFromPreviousUpload(previousUploads[0]);
+}
+upload.start();
+}).catch(function(error){
+uploadMessage.textContent='Could not start upload: '+error.message;
+uploadButton.disabled=false;
+});
+};
 
 const refresh=document.createElement('button');
 refresh.className='secondary';
