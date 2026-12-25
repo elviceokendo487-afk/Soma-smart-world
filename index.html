@@ -1397,6 +1397,50 @@ search.placeholder='Search your course, grade or level...';
 search.style.width='100%';
 const results=document.createElement('div');
 const academicSearchMessage=makeElement('p','Search for your course to get started.');
+const materialSearchHeading=makeElement('h4','Search All Learning Materials');
+const materialSearch=document.createElement('input');
+materialSearch.type='search';
+materialSearch.placeholder='Search books, notes, titles or topics...';
+materialSearch.style.width='100%';
+const materialSearchMessage=makeElement('p','Search by material title, topic or group.');
+const materialSearchResults=document.createElement('div');
+
+materialSearch.oninput=()=>{
+ const term=materialSearch.value.trim().toLowerCase();
+ materialSearchResults.replaceChildren();
+
+ if(!term){
+  materialSearchMessage.textContent='Enter a title, topic or group to search.';
+  return;
+ }
+
+ const matches=data.filter(item=>
+  [item.title,item.category,item.description,item.group_name]
+  .some(value=>(value||'').toLowerCase().includes(term))
+ );
+
+ materialSearchMessage.textContent=
+  matches.length+' matching material(s) found.';
+
+ matches.slice(0,50).forEach(item=>{
+  const button=document.createElement('button');
+  button.className='action';
+  button.style.display='block';
+  button.style.width='100%';
+  button.style.margin='8px 0';
+  button.textContent=(item.title||'Untitled')+' — '+(item.group_name||'Learning Library');
+  button.onclick=()=>{
+   showMaterials(
+    item.group_name||'',
+    item.academic_course_id||null,
+    item.academic_unit_id||null
+   );
+  };
+  materialSearchResults.appendChild(button);
+ });
+};
+// SOMA_GLOBAL_MATERIAL_SEARCH
+
 
 async function searchAcademicCourses(){
  const term=search.value.trim().toLowerCase();
@@ -1446,7 +1490,7 @@ async function showCourseUnits(course,level,group){
 
 function showGroups(){
  output.replaceChildren();
- output.append(heading,search,academicSearchMessage,results);
+ output.append(heading,search,academicSearchMessage,results,materialSearchHeading,materialSearch,materialSearchMessage,materialSearchResults);
  search.oninput=searchAcademicCourses;
 }
 showGroups();
