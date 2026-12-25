@@ -624,6 +624,9 @@ output.appendChild(heading);
   const academicGroup=document.createElement('select');
   const academicLevel=document.createElement('select');
   const academicCourse=document.createElement('select');
+  const academicUnitSelect=document.createElement('select');
+  const selectedUnitInfo=makeElement('p','Choose a course to see its units.');
+
 
   const levelName=document.createElement('input');
   levelName.placeholder='New level e.g. Year 1, Form 1, Level 1';
@@ -716,7 +719,39 @@ output.appendChild(heading);
     fillAcademicSelect(academicCourse,data||[],'Choose course');
   }
 
+
+  async function refreshAcademicUnits(){
+    fillAcademicSelect(academicUnitSelect,[],'Choose unit');
+    selectedUnitInfo.textContent='Choose a unit to view its details.';
+    if(!academicCourse.value)return;
+
+    const {data,error}=await supabase
+      .from('academic_units')
+      .select('id,name,code')
+      .eq('course_id',academicCourse.value)
+      .order('name');
+
+    if(error){
+      academicMessage.textContent='Could not load units: '+error.message;
+      return;
+    }
+
+    fillAcademicSelect(academicUnitSelect,data||[],'Choose unit');
+    if(!data || data.length===0){
+      selectedUnitInfo.textContent='No units available. Add a unit below.';
+    }
+  }
+
+  academicUnitSelect.onchange=()=>{
+    const option=academicUnitSelect.options[academicUnitSelect.selectedIndex];
+    selectedUnitInfo.textContent=option&&option.value
+      ? 'Selected unit: '+option.textContent
+      : 'Choose a unit to view its details.';
+  };
+
+  academicCourse.onchange=refreshAcademicUnits;
   academicGroup.onchange=refreshAcademicLevels;
+
   academicLevel.onchange=refreshAcademicCourses;
 
   academicPanel.append(
@@ -771,7 +806,11 @@ output.appendChild(heading);
     }),
     makeElement('p','5. Select a course'),
     academicCourse,
-    makeElement('p','6. Add a unit'),
+    makeElement('p','6. Select an existing unit'),
+    academicUnitSelect,
+    selectedUnitInfo,
+    makeElement('p','7. Add a missing unit'),
+
     unitName,
     unitCode,
     academicButton('ADD UNIT',async()=>{
