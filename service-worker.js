@@ -1,4 +1,4 @@
-const CACHE_NAME = "soma-smart-world-v1";
+const CACHE_NAME = "soma-smart-world-v2";
 
 const FILES_TO_CACHE = [
   "./",

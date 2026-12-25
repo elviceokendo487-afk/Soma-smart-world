@@ -244,7 +244,7 @@ color:#071a35;
 </div>
 
 <div id="dashboard" class="panel hidden">
-<h2>Student Dashboard</h2>
+<h2 id="dashboardTitle">Student Dashboard</h2>
 <p id="welcome"></p>
 
 <div id="membership" class="status"></div>
@@ -475,6 +475,9 @@ document.getElementById('welcome').textContent=
 
 const active=data.membership_active===true;
 const admin=data.is_admin===true;
+
+document.getElementById('dashboardTitle').textContent =
+admin ? 'Administrator Dashboard' : 'Student Dashboard';
 
 document.getElementById('membership').textContent=
 admin ? 'Administrator account' :
