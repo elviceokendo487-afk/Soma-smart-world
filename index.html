@@ -989,7 +989,70 @@ readButton.textContent='📖 READ ONLINE';
 }
 };
 
+
+const deleteButton=document.createElement('button');
+deleteButton.className='action';
+deleteButton.textContent='🗑 DELETE MATERIAL';
+deleteButton.style.cssText='background:#b42318;color:white;margin:8px 0;';
+
+deleteButton.onclick=async()=>{
+if(!currentProfile || currentProfile.is_admin!==true){
+alert('Administrator permission required.');
+return;
+}
+
+if(!confirm('Permanently delete "'+item.title+'" and its PDF? This cannot be undone.')){
+return;
+}
+
+if(!item.storage_path || !item.id){
+alert('Material details are incomplete. Cannot delete safely.');
+return;
+}
+
+deleteButton.disabled=true;
+deleteButton.textContent='DELETING...';
+
+try{
+const {error:storageError}=await supabase.storage
+.from('learning-library')
+.remove([item.storage_path]);
+
+if(storageError){
+alert('PDF deletion failed: '+storageError.message);
+deleteButton.disabled=false;
+deleteButton.textContent='🗑 DELETE MATERIAL';
+return;
+}
+
+const {error:dbError}=await supabase
+.from('library_items')
+.delete()
+.eq('id',item.id);
+
+if(dbError){
+alert('The PDF was deleted, but its database record could not be removed: '+dbError.message);
+deleteButton.disabled=false;
+deleteButton.textContent='🗑 DELETE MATERIAL';
+return;
+}
+
+div.remove();
+alert('Material and PDF deleted successfully!');
+
+}catch(error){
+alert('Deletion failed: '+error.message);
+deleteButton.disabled=false;
+deleteButton.textContent='🗑 DELETE MATERIAL';
+}
+};
+
 div.append(title,category,description,readButton);
+
+if(currentProfile && currentProfile.is_admin===true){
+div.appendChild(deleteButton);
+}
+
 
 output.appendChild(div);
 }
