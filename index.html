@@ -1287,6 +1287,232 @@ uploadButton.disabled=false;
 });
 };
 
+
+// SOMA_UNIVERSITY_BULK_UPLOAD
+const bulkPanel=document.createElement('div');
+bulkPanel.className='panel';
+
+const bulkHeading=document.createElement('h3');
+bulkHeading.textContent='Bulk University PDF Upload';
+
+const bulkInfo=document.createElement('p');
+bulkInfo.textContent='Select the 17 university course PDFs together. Each PDF will be matched to its programme and linked to the available year entries. Maximum 50 MB per PDF.';
+
+const bulkFiles=document.createElement('input');
+bulkFiles.type='file';
+bulkFiles.accept='.pdf,application/pdf';
+bulkFiles.multiple=true;
+
+const bulkButton=document.createElement('button');
+bulkButton.className='action';
+bulkButton.textContent='UPLOAD ALL UNIVERSITY PDFs';
+
+const bulkProgress=document.createElement('progress');
+bulkProgress.max=100;
+bulkProgress.value=0;
+bulkProgress.style.width='100%';
+
+const bulkMessage=document.createElement('p');
+
+bulkPanel.append(
+ bulkHeading,bulkInfo,bulkFiles,
+ bulkButton,bulkProgress,bulkMessage
+);
+output.appendChild(bulkPanel);
+
+function bulkNormalize(value){
+ return value.toLowerCase()
+ .replace(/\.pdf$/i,'')
+ .replace(/[_-]+/g,' ')
+ .replace(/\s+/g,' ')
+ .trim();
+}
+
+bulkButton.onclick=async function(){
+ const files=Array.from(bulkFiles.files||[]);
+
+ if(!files.length){
+  bulkMessage.textContent='Select your university PDF files first.';
+  return;
+ }
+
+ const invalid=files.filter(f=>
+  (f.type!=='application/pdf' &&
+   !f.name.toLowerCase().endsWith('.pdf')) ||
+  f.size>50*1024*1024
+ );
+
+ if(invalid.length){
+  bulkMessage.textContent='Invalid PDF or file larger than 50 MB: '+
+   invalid.map(f=>f.name).join(', ');
+  return;
+ }
+
+ bulkButton.disabled=true;
+ bulkFiles.disabled=true;
+ bulkProgress.value=0;
+
+ let uploaded=0;
+ let skipped=0;
+ let failed=0;
+ const problems=[];
+
+ try{
+  const {data:courses,error:courseError}=await supabase
+   .from('academic_courses')
+   .select('id,name,level_id');
+
+  if(courseError) throw courseError;
+
+  const tasks=[];
+
+  for(const f of files){
+   const name=bulkNormalize(f.name);
+   const matches=(courses||[]).filter(c=>
+    bulkNormalize(c.name)===name
+   );
+
+   if(!matches.length){
+    problems.push(f.name+': no matching course found');
+    failed++;
+    continue;
+   }
+
+   for(const course of matches){
+    tasks.push({file:f,course:course});
+   }
+  }
+
+  if(!tasks.length){
+   bulkMessage.textContent='No matching courses found. Check the PDF filenames.';
+   bulkButton.disabled=false;
+   bulkFiles.disabled=false;
+   return;
+  }
+
+  bulkMessage.textContent='Preparing '+tasks.length+
+   ' course/year uploads...';
+
+  for(let i=0;i<tasks.length;i++){
+   const task=tasks[i];
+   const f=task.file;
+   const course=task.course;
+   const title=course.name+' - University Study Pack';
+
+   try{
+    const {data:existing,error:checkError}=await supabase
+     .from('library_items')
+     .select('id')
+     .eq('academic_course_id',course.id)
+     .eq('title',title)
+     .limit(1);
+
+    if(checkError) throw checkError;
+
+    if(existing && existing.length){
+     skipped++;
+     bulkProgress.value=Math.round((i+1)/tasks.length*100);
+     continue;
+    }
+
+    const safeName=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const storagePath=currentUser.id+'/bulk-'+Date.now()+'-'+
+     course.id+'-'+safeName;
+
+    bulkMessage.textContent='Uploading '+f.name+
+     ' to '+course.name+' ('+(i+1)+'/'+tasks.length+')';
+
+    await new Promise((resolve,reject)=>{
+     let settled=false;
+
+     const finish=(error)=>{
+      if(settled)return;
+      settled=true;
+      if(error)reject(error);
+      else resolve();
+     };
+
+     const u=new tus.Upload(f,{
+      endpoint:SUPABASE_URL+'/storage/v1/upload/resumable',
+      retryDelays:[0,3000,5000,10000,20000],
+      chunkSize:6*1024*1024,
+      uploadDataDuringCreation:true,
+      headers:{
+       authorization:'Bearer '+sessionData.session.access_token,
+       apikey:SUPABASE_KEY,
+       'x-upsert':'false'
+      },
+      metadata:{
+       bucketName:'learning-library',
+       objectName:storagePath,
+       contentType:'application/pdf',
+       cacheControl:'3600'
+      },
+      onError:function(error){
+       finish(error);
+      },
+      onSuccess:async function(){
+       try{
+        const {error:insertError}=await supabase
+         .from('library_items')
+         .insert({
+          title:title,
+          group_name:'Universities',
+          academic_level_id:course.level_id||null,
+          academic_course_id:course.id,
+          academic_unit_id:null,
+          category:'University Study Pack',
+          description:'Original university study pack covering Years 1 to 6. Check the relevant year section and your institution curriculum.',
+          storage_path:storagePath
+         });
+
+        if(insertError){
+         await supabase.storage.from('learning-library')
+          .remove([storagePath]);
+         finish(insertError);
+         return;
+        }
+
+        finish(null);
+       }catch(error){
+        finish(error);
+       }
+      }
+     });
+
+     u.findPreviousUploads().then(function(previous){
+      if(previous.length){
+       u.resumeFromPreviousUpload(previous[0]);
+      }
+      u.start();
+     }).catch(finish);
+    });
+
+    uploaded++;
+   }catch(error){
+    failed++;
+    problems.push(f.name+' / '+course.name+': '+error.message);
+   }
+
+   bulkProgress.value=Math.round((i+1)/tasks.length*100);
+  }
+
+  bulkMessage.textContent=
+   'BULK UPLOAD FINISHED. Uploaded: '+uploaded+
+   ', already present: '+skipped+
+   ', failed or unmatched: '+failed+
+   (problems.length?' Details: '+problems.join(' | '):'');
+
+  await window.loadLibrary();
+
+ }catch(error){
+  bulkMessage.textContent='Bulk upload stopped: '+error.message;
+ }
+
+ bulkButton.disabled=false;
+ bulkFiles.disabled=false;
+};
+
 const refresh=document.createElement('button');
 refresh.className='secondary';
 refresh.textContent='Refresh Payment Requests';
