@@ -1,0 +1,2102 @@
+[
+  {
+    "number": 1,
+    "unit_id": "888166af-3cf1-42b1-b45c-6d9de4602151",
+    "unit_code": "MCS 811",
+    "unit_title": "Advanced Software Engineering",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 2,
+    "unit_id": "057ee4ef-124c-4ba6-8e5f-70a79c33e6ac",
+    "unit_code": "MCS 812",
+    "unit_title": "Computer Networks and Service Management",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 3,
+    "unit_id": "300be9f6-b967-46b5-8c7e-c1d03195d691",
+    "unit_code": "MIT 810",
+    "unit_title": "Database Systems & Information Modelling",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 4,
+    "unit_id": "f96027ee-55ef-457f-bc37-3657085fc7d2",
+    "unit_code": "MCS 814",
+    "unit_title": "Advanced Artificial Intelligence",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 5,
+    "unit_id": "5d1c98d3-02e4-4a31-8c8d-f6021373e415",
+    "unit_code": "MIT 815",
+    "unit_title": "Research Methods in Computing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 6,
+    "unit_id": "177c2c6d-9170-4175-89fc-e7fff127350e",
+    "unit_code": "MCS 821",
+    "unit_title": "Advanced Operating Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 7,
+    "unit_id": "160a9512-d7d8-4f53-91fb-c05bfe0c0c45",
+    "unit_code": "MCS 822",
+    "unit_title": "Advanced Design and Analysis of Algorithms",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 8,
+    "unit_id": "47d1b6e5-3ef7-4f89-b334-8f80df5c76d9",
+    "unit_code": "MCS 823",
+    "unit_title": "Programming and Statistical Modelling",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 9,
+    "unit_id": "2e1a5adb-8338-49d2-a469-f584add7f678",
+    "unit_code": "MCS 889",
+    "unit_title": "Computer Science Master Research Proposal",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 10,
+    "unit_id": "b975d6a1-8a13-4fb4-8c77-b259e5b78c0e",
+    "unit_code": null,
+    "unit_title": "Elective I",
+    "unit_type": "Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 11,
+    "unit_id": "e2a07892-1e58-4ea9-8f16-367387e01db0",
+    "unit_code": "MCS 831",
+    "unit_title": "Research Seminars",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 12,
+    "unit_id": "6c251478-e1e3-48c8-b9cb-947cce6e96fb",
+    "unit_code": "MCS 899",
+    "unit_title": "Master Thesis Research and Thesis Writing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 13,
+    "unit_id": "3c6c9749-a255-48a9-85d6-23e278063d02",
+    "unit_code": null,
+    "unit_title": "Elective II",
+    "unit_type": "Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 14,
+    "unit_id": "4d7c34a5-147c-402d-8d7b-120c9c8f88a7",
+    "unit_code": null,
+    "unit_title": "Elective III",
+    "unit_type": "Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 15,
+    "unit_id": "d24075de-1373-4cb6-82e4-c0a0bb270e3d",
+    "unit_code": "MCS 899",
+    "unit_title": "Master Thesis Research and Thesis Writing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 16,
+    "unit_id": "8647522d-077d-4cd3-b9fb-8d7da27a9f98",
+    "unit_code": "CCS101",
+    "unit_title": "Fundamentals of Computing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 17,
+    "unit_id": "ae76a6bc-a532-44b3-bb5d-3a0ce2ee21f6",
+    "unit_code": "CCS103",
+    "unit_title": "Discrete Structures I",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 18,
+    "unit_id": "7904b580-b59f-4a02-96f4-a8bcb6e18fe0",
+    "unit_code": "CCS105",
+    "unit_title": "Electrical Principles",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 19,
+    "unit_id": "c57ffc45-504b-4ff1-9eaa-8f70b5ece98f",
+    "unit_code": "CCS107",
+    "unit_title": "Electronics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 20,
+    "unit_id": "f00dfee1-72de-4562-bff5-06b422fc5741",
+    "unit_code": "CCS109",
+    "unit_title": "Basic Calculus",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 21,
+    "unit_id": "95dbb2bc-80e6-4cb9-abe3-7341f142907e",
+    "unit_code": "CCS111",
+    "unit_title": "Introduction to Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 22,
+    "unit_id": "bd1ab5d2-47a9-4800-a411-71c50b93a404",
+    "unit_code": "CCS113",
+    "unit_title": "Programming in C",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 23,
+    "unit_id": "60e6b449-457c-4043-a518-9483a5bf0e60",
+    "unit_code": "AEN105",
+    "unit_title": "Communication Skills",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 24,
+    "unit_id": "85bb6b96-e1b0-4707-8ed4-724dfa50a830",
+    "unit_code": "CCS102",
+    "unit_title": "Linear Algebra",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 25,
+    "unit_id": "8158f83f-f8aa-49ef-bf17-ddb05237cb5e",
+    "unit_code": "CCS104",
+    "unit_title": "Object Oriented Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 26,
+    "unit_id": "b1c89b2d-074b-4966-a877-96b06018c154",
+    "unit_code": "CCS106",
+    "unit_title": "Discrete Structures II",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 27,
+    "unit_id": "9bf77c2b-ec4f-4638-b10c-8edea716e09d",
+    "unit_code": "CCS108",
+    "unit_title": "Digital Electronics I",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 28,
+    "unit_id": "85c7ceea-170a-476b-80c7-8ac0c6101318",
+    "unit_code": "CCS110",
+    "unit_title": "Introduction to Internet Technologies",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 29,
+    "unit_id": "63256486-6849-40dd-804e-06078e9df95a",
+    "unit_code": "CCS112",
+    "unit_title": "Database Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 30,
+    "unit_id": "0067895b-eb7f-4d18-8ee8-52e3a972331b",
+    "unit_code": "CCS114",
+    "unit_title": "Introduction to Spreadsheets",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 31,
+    "unit_id": "6e6ef807-e0d3-45d8-9841-73886ae47b7e",
+    "unit_code": "PHT112",
+    "unit_title": "HIV/AIDS",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 32,
+    "unit_id": "2c09e1a2-4033-47c5-89f8-721184a43754",
+    "unit_code": "CCS201",
+    "unit_title": "Object Oriented Programming II (Java)",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 33,
+    "unit_id": "569f079c-1d96-4e37-b1bb-080d63032920",
+    "unit_code": "CCS203",
+    "unit_title": "Data Structures and Algorithms",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 34,
+    "unit_id": "3a227e65-07fe-4dea-8ba9-22c0bce97732",
+    "unit_code": "CCS205",
+    "unit_title": "Probability and Statistics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 35,
+    "unit_id": "d2f86a24-f50e-495a-bc85-b72237fdbced",
+    "unit_code": "CCS207",
+    "unit_title": "Digital Electronics II",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 36,
+    "unit_id": "d6837b84-c262-4e40-b686-86785e26f84a",
+    "unit_code": "CCS209",
+    "unit_title": "Principles of Operating Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 37,
+    "unit_id": "3d9407d2-9a27-4b50-8e9e-38ec97cca5d6",
+    "unit_code": "CCS211",
+    "unit_title": "Digital and Analogue Communication Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 38,
+    "unit_id": "3ab58868-d732-41f8-a2cb-cf79a0b6a78a",
+    "unit_code": "CCS213",
+    "unit_title": "Systems Analysis and Design",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 39,
+    "unit_id": "37253581-9c6a-492b-8483-5a5ebd37d39c",
+    "unit_code": "CCS202",
+    "unit_title": "Computer Organization and Architecture",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 40,
+    "unit_id": "7ca139de-9a0f-4121-b8a4-15ca61e73227",
+    "unit_code": "CCS204",
+    "unit_title": "Assembly Language Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 41,
+    "unit_id": "740076de-c8e5-40be-92b9-3dc5fc3ce32f",
+    "unit_code": "CCS206",
+    "unit_title": "Application Development for the Internet",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 42,
+    "unit_id": "cb303fa3-8966-4e71-8fc0-96cd0532930a",
+    "unit_code": "CCS208",
+    "unit_title": "Data Communications",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 43,
+    "unit_id": "d90d0a04-a454-4ec3-96c0-6cc87943d117",
+    "unit_code": "CCS210",
+    "unit_title": "Automata Theory",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 44,
+    "unit_id": "e04d11da-62c5-4fa4-895a-c6a1a2e9e20f",
+    "unit_code": "CCS212",
+    "unit_title": "Web Design and Publishing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 45,
+    "unit_id": "0543d772-d230-4ae5-88bb-96c0a9c2c5f0",
+    "unit_code": "CCS214",
+    "unit_title": "Group Project",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 46,
+    "unit_id": "995065e9-c3b7-4ed1-9e2e-2e573cc78f90",
+    "unit_code": "CCS216",
+    "unit_title": "Visual Basic Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 47,
+    "unit_id": "1835f142-8ca7-4b2d-b728-fbb56544c647",
+    "unit_code": "CCS301",
+    "unit_title": "Principles of Programming Languages",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 48,
+    "unit_id": "3486a42b-a332-42cf-af1f-56ca95f159d3",
+    "unit_code": "CCS303",
+    "unit_title": "Design and Analysis of Algorithms",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 49,
+    "unit_id": "f36b02ed-61a7-4659-88a3-535a3056d743",
+    "unit_code": "CCS305",
+    "unit_title": "Introduction to Compiler Construction and Design",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 50,
+    "unit_id": "917df87c-6490-4ac9-be30-5b17650af933",
+    "unit_code": "CCS307",
+    "unit_title": "Computer Networks",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 51,
+    "unit_id": "1ab271b1-157b-4ecf-824a-6daee068b7f0",
+    "unit_code": "CCS309",
+    "unit_title": "Information Systems Security and Design",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 52,
+    "unit_id": "6fcd1224-9496-41f3-b8b9-be4127d9182e",
+    "unit_code": "CCS313",
+    "unit_title": "Unix Operating Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 53,
+    "unit_id": "4469ee29-e0ac-46eb-9735-e7b9150a4118",
+    "unit_code": "CCS315",
+    "unit_title": "Intelligent Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 54,
+    "unit_id": "507ec8b6-1277-4d8e-95b2-8e2a6a9e292f",
+    "unit_code": "CCS317",
+    "unit_title": "Computer Networks Lab I (CISCO)",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 55,
+    "unit_id": "66ef82aa-9c2c-445e-8b7d-e95da75522c9",
+    "unit_code": "CCS319",
+    "unit_title": "Database Administration",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 56,
+    "unit_id": "9048d898-bc69-4841-9606-f58489f5e3e5",
+    "unit_code": "CCS323",
+    "unit_title": "Group Project",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 57,
+    "unit_id": "fc112397-8288-4b83-bff2-5aada11b849a",
+    "unit_code": "CCS302",
+    "unit_title": "Human Computer Interaction",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 58,
+    "unit_id": "d01412c2-f77e-4887-9530-ca526f6e0466",
+    "unit_code": "CCS304",
+    "unit_title": "Project II",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 59,
+    "unit_id": "459c320c-987f-451d-95dd-0820eac9735d",
+    "unit_code": "CCS306",
+    "unit_title": "Software Engineering",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 60,
+    "unit_id": "9861c774-78e5-4d27-bbeb-f4af0e04e1ff",
+    "unit_code": "CCS308",
+    "unit_title": "Research Methods and Technical Writing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 61,
+    "unit_id": "c329b954-3762-40ea-b2bf-f47ac272d23d",
+    "unit_code": "CCS310",
+    "unit_title": "Computer Graphics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 62,
+    "unit_id": "1423472f-d193-42ec-aa70-b429ac462c6d",
+    "unit_code": "CSC312",
+    "unit_title": "Mobile Computing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 63,
+    "unit_id": "6604ca5c-660d-4547-bd31-cbcb8cad7cde",
+    "unit_code": "CCS314",
+    "unit_title": "Computer Networks Lab II (CISCO II)",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 64,
+    "unit_id": "ea92a5e2-ea1e-4ec1-84b6-8b7348198327",
+    "unit_code": "CCS316",
+    "unit_title": "Network Administration",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 65,
+    "unit_id": "0f3aebd9-2256-4eda-bcbc-e11da98dcfa7",
+    "unit_code": "CCS318",
+    "unit_title": "Introduction to Expert Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 66,
+    "unit_id": "64225d51-980f-472f-b7a2-03833c2c2347",
+    "unit_code": "CCS401",
+    "unit_title": "Software Project Management",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 67,
+    "unit_id": "1930012d-1bd4-4382-bb15-2868222009a6",
+    "unit_code": "CCS403",
+    "unit_title": "Computer Science Project I",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 68,
+    "unit_id": "eaec56fd-d1fe-4c8c-8d5f-89ae78ec44d1",
+    "unit_code": "CCS405",
+    "unit_title": "Management Information Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 69,
+    "unit_id": "1ee4b3a1-ffcc-4ff3-93e2-b80375524d41",
+    "unit_code": "CCS407",
+    "unit_title": "Distributed Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 70,
+    "unit_id": "01b7219c-95d0-474d-a932-c79e4df79783",
+    "unit_code": "CCS409",
+    "unit_title": "Computer Networks Lab III (CISCO III)",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 71,
+    "unit_id": "be58997b-3b39-4fb6-b9b7-db860b796c4c",
+    "unit_code": "CCS415",
+    "unit_title": "Data Mining",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 72,
+    "unit_id": "1e5bd4b1-89d3-44a0-9c7d-0833df74272b",
+    "unit_code": "CCS417",
+    "unit_title": "Principles of Functional Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 73,
+    "unit_id": "4ad0fe9a-084b-40b5-9acf-254a09445754",
+    "unit_code": "CCS419",
+    "unit_title": "Advanced Computer Architectures",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 74,
+    "unit_id": "0806f968-5ed4-450e-81e0-48f6d56f61a1",
+    "unit_code": "CCS421",
+    "unit_title": "Intelligent Agents",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 75,
+    "unit_id": "28e0201e-cd1d-434a-8ee7-904228dc7c6d",
+    "unit_code": "CCS420",
+    "unit_title": "Neural Networks",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 76,
+    "unit_id": "0c092b15-1b66-4bf9-b28d-3e945da454ec",
+    "unit_code": "CCS404",
+    "unit_title": "Social Legal and Ethical Issues in Computing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 77,
+    "unit_id": "b34828eb-00ea-4d12-8797-b4f2bfc46199",
+    "unit_code": "CCS406",
+    "unit_title": "Computer Science Project II",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 78,
+    "unit_id": "7761431e-c83d-4a2c-ae81-fa37bc3e9f33",
+    "unit_code": "CCS408",
+    "unit_title": "Computer Networks Lab IV (CISCO IV)",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 79,
+    "unit_id": "3662bb95-78a6-4a65-a9d2-c8e07496ea3a",
+    "unit_code": "CCS412",
+    "unit_title": "Natural Language Processing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 80,
+    "unit_id": "558b38de-a7ef-4e0e-aa91-c0e3c728a3c6",
+    "unit_code": "CCS414",
+    "unit_title": "Pattern Recognition",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 81,
+    "unit_id": "f495a9e8-5c85-456c-a8bf-fde4b5207ccd",
+    "unit_code": "CCS418",
+    "unit_title": "Advanced Database Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 82,
+    "unit_id": "91a8bf3f-3c2b-4c5f-b59d-2db2ae9c7fce",
+    "unit_code": "CCS422",
+    "unit_title": "Advanced Compiler Construction and Design",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 83,
+    "unit_id": "c61a39e8-f406-478f-aeca-c0f91d40f1ed",
+    "unit_code": "ABS424",
+    "unit_title": "Entrepreneurship and Small Business Management",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 84,
+    "unit_id": "955fd27f-8863-469e-8e3f-32dbd632b80a",
+    "unit_code": "SCS3102",
+    "unit_title": "Database Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 85,
+    "unit_id": "95433f03-938c-4493-b5b0-6b4bf71ed7fd",
+    "unit_code": "SCS3104",
+    "unit_title": "Data Communication",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 86,
+    "unit_id": "c1ca5274-a2d5-4a13-bf30-e6442a94024a",
+    "unit_code": "SMA3211",
+    "unit_title": "Linear Algebra",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 87,
+    "unit_id": "da2a2a03-260c-48e6-95d0-850c59a8ddd6",
+    "unit_code": "SCS3106",
+    "unit_title": "Object-Oriented Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 88,
+    "unit_id": "5cd5d114-57c6-438a-ad4e-efce5ac66fbb",
+    "unit_code": "SCS3108",
+    "unit_title": "Data Structures and Algorithms",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 89,
+    "unit_id": "a9f14418-f6ae-44f4-b8e3-1ceb28930bb4",
+    "unit_code": "SCS3109",
+    "unit_title": "Digital Electronics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 90,
+    "unit_id": "d4e37a8f-0140-485a-9026-7554042f51b8",
+    "unit_code": "SMA3114",
+    "unit_title": "Differential and Integral Calculus",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 91,
+    "unit_id": "6d2faa9f-8062-41b9-9d70-e8fd167757e0",
+    "unit_code": "SCS3201",
+    "unit_title": "Systems Analysis and Design",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 92,
+    "unit_id": "7d637b3c-c737-4a4c-b038-137f2ee68041",
+    "unit_code": "SCS3203",
+    "unit_title": "Computer Architecture",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 93,
+    "unit_id": "14287337-a802-4d91-b3dd-6dc80c8dfe58",
+    "unit_code": "SCS3205",
+    "unit_title": "Knowledge-based Systems & Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 94,
+    "unit_id": "ffaa6aea-9ec4-45ed-a590-e8e1ad244e5a",
+    "unit_code": "SCS3207",
+    "unit_title": "Operating Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 95,
+    "unit_id": "fbc5f2bd-b2a5-47c3-83c7-47475a8e5852",
+    "unit_code": "SCS3209",
+    "unit_title": "Software Engineering",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 96,
+    "unit_id": "3a25abc4-b412-431e-a982-f644f8c6f574",
+    "unit_code": "SCS3211",
+    "unit_title": "Computer Networks",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 97,
+    "unit_id": "e23bfa81-048d-4026-ade8-d8b9cbaf7318",
+    "unit_code": "SMA3124",
+    "unit_title": "Probability and Statistics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 98,
+    "unit_id": "1d439d57-3e5c-4c45-8a0d-747de248a707",
+    "unit_code": "SCS3202",
+    "unit_title": "Assembly Language Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 99,
+    "unit_id": "3f237a01-4f55-4635-887c-7802c67952df",
+    "unit_code": "SCS3204",
+    "unit_title": "Automata Theory",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 100,
+    "unit_id": "6090f021-0330-4fec-854c-c5454c813609",
+    "unit_code": "SCS3206",
+    "unit_title": "Programming Project",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 101,
+    "unit_id": "ce01aa89-2d8a-4e36-8444-75c24af03d86",
+    "unit_code": "SCS3208",
+    "unit_title": "Web and Services Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 102,
+    "unit_id": "6a883265-d0f4-44ee-9340-c0faa3b734ee",
+    "unit_code": "SCS3212",
+    "unit_title": "Machine Learning Algorithms & Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 103,
+    "unit_id": "a4265acc-85d9-40c1-b75f-7510ab6417e7",
+    "unit_code": "SCS3214",
+    "unit_title": "Foundations of Human-Computer Interaction",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 104,
+    "unit_id": "1d9f0e2f-41b7-493f-9cdb-b51017b06a4d",
+    "unit_code": "SCS3213",
+    "unit_title": "Analysis and Design of Algorithms",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 105,
+    "unit_id": "4cbe1108-35d3-4f5f-bd38-d4360fb0b1fa",
+    "unit_code": "SCS3301",
+    "unit_title": "Computer Graphics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 106,
+    "unit_id": "c11ea76a-3fbf-4f3c-9b29-735d079fc33d",
+    "unit_code": "SCS3303",
+    "unit_title": "Distributed Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 107,
+    "unit_id": "92404c71-9963-42db-9a83-ecfa71bfd408",
+    "unit_code": "SCS3305",
+    "unit_title": "Introduction to Organizations and Management",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 108,
+    "unit_id": "d3a90760-b323-4c0b-bbf8-16f8389d8af8",
+    "unit_code": "SCS3307",
+    "unit_title": "Artificial Intelligence Applications",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 109,
+    "unit_id": "c3a704f1-d2ec-422a-a516-7ebd8431e35c",
+    "unit_code": "SCS3309",
+    "unit_title": "Network Design Implementation and Management",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 110,
+    "unit_id": "690274fb-c10e-4871-a6f7-cc5b666510d9",
+    "unit_code": "SCS3311",
+    "unit_title": "Innovation & Entrepreneurship",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 111,
+    "unit_id": "3dd3c239-e7b0-4040-bada-6ad2f7fb88e1",
+    "unit_code": "SCS3302",
+    "unit_title": "ICT Project Management",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 112,
+    "unit_id": "6ce41e48-2b02-4f70-8cc9-f9dbca54ee99",
+    "unit_code": "SCS3304",
+    "unit_title": "Network and Distributed Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 113,
+    "unit_id": "7915e319-0daf-485a-9b76-7b2c559090ad",
+    "unit_code": "SCS3305",
+    "unit_title": "Compiler Construction",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 114,
+    "unit_id": "fb110418-75ee-48c7-a345-9e413e636e05",
+    "unit_code": "SCS3308",
+    "unit_title": "Embedded Systems & Mobile Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 115,
+    "unit_id": "1f7f418a-037b-4c26-81f6-ccdb324047ab",
+    "unit_code": "SCS3312",
+    "unit_title": "Business Intelligence & Analytics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 116,
+    "unit_id": "e1364553-db19-4b2e-9a65-f432f62d8989",
+    "unit_code": "SCS3314",
+    "unit_title": "Computer Network Security",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 117,
+    "unit_id": "708bb0b0-6231-47fc-aa3c-af43aca19c40",
+    "unit_code": "SCS3322",
+    "unit_title": "Industrial Attachment",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 118,
+    "unit_id": "5374fa89-4298-4053-99d2-4e07b58542a3",
+    "unit_code": "SCS3401",
+    "unit_title": "ICTs and Society",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 119,
+    "unit_id": "4fd69e13-1697-4981-98ff-a2037b66cf9c",
+    "unit_code": "SCS3403",
+    "unit_title": "Computer Systems Project",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 120,
+    "unit_id": "d8c3d155-fc59-453e-8bc3-278bc4ba11a5",
+    "unit_code": "SCS3405",
+    "unit_title": "Information Systems and Organizations",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 121,
+    "unit_id": "cd80b047-138a-404f-95ea-7334ef8b4e83",
+    "unit_code": "SCS3407",
+    "unit_title": "Emerging Technologies Bootcamps",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 122,
+    "unit_id": "dba930a8-7d73-4420-9daa-094a08b99418",
+    "unit_code": "SCS3409",
+    "unit_title": "Distributed Databases",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 123,
+    "unit_id": "17c338e7-efd9-41bc-8217-a54f1337b7f7",
+    "unit_code": "SCS3411",
+    "unit_title": "Computer games programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 124,
+    "unit_id": "024a47f1-de79-4ec2-a351-d72ff53274d8",
+    "unit_code": "SCS3402",
+    "unit_title": "Cloud Computing and Services",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 125,
+    "unit_id": "c0bace3d-d443-4849-a595-7985b5fc6cdb",
+    "unit_code": "SCS3404",
+    "unit_title": "Information Systems Control and Audit",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 126,
+    "unit_id": "0b378105-cbd3-4359-9c5c-3c42bba23f9f",
+    "unit_code": "SCS3406",
+    "unit_title": "Informatics for Emerging Online",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 127,
+    "unit_id": "51ecad84-1315-4ca5-99f6-d6d0d9108b88",
+    "unit_code": "SCS3403",
+    "unit_title": "Project",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 128,
+    "unit_id": "de939b6d-f26a-4fda-a408-eab98fdb9067",
+    "unit_code": "APT 1050",
+    "unit_title": "Database Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 129,
+    "unit_id": "359c760e-3500-4715-ac70-dc0e0fa00c30",
+    "unit_code": "APT 2060",
+    "unit_title": "Data Structures and Algorithms",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 130,
+    "unit_id": "39eb3441-bb36-422a-887e-88ef9cc4a65a",
+    "unit_code": "APT 3040",
+    "unit_title": "Object Oriented Analysis, Design & Programming",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 131,
+    "unit_id": "16851e05-421b-405b-aeb5-5666bf3461fc",
+    "unit_code": "DSA 1060",
+    "unit_title": "Introduction to Data Science",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 132,
+    "unit_id": "bb0b09a2-535b-49ca-9370-1385514793fd",
+    "unit_code": "DSA 1080",
+    "unit_title": "Programming for Data Science",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 133,
+    "unit_id": "d58ba71e-6277-4d28-a390-5f83ab9c59f3",
+    "unit_code": "DSA 2020",
+    "unit_title": "Artificial Intelligence",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 134,
+    "unit_id": "8915f4c4-ed5e-4412-af02-496bae204fb2",
+    "unit_code": "DSA 2040",
+    "unit_title": "Data Warehousing and Mining",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 135,
+    "unit_id": "9158274d-c6de-4158-9b64-8e48e5eefa89",
+    "unit_code": "DSA 2050",
+    "unit_title": "Data Science Methodology",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 136,
+    "unit_id": "02e53df2-1cac-47e8-8a86-fc3401919860",
+    "unit_code": "DSA 3020",
+    "unit_title": "Principles of Machine Learning",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 137,
+    "unit_id": "8af08a42-34de-4724-a81d-5a43d5681007",
+    "unit_code": "DSA 3030",
+    "unit_title": "Big Data Architecture",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 138,
+    "unit_id": "5361b08a-c5ab-401d-aff9-0c6519aa9d8a",
+    "unit_code": "DSA 3050",
+    "unit_title": "Business Intelligence and Data Visualization",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 139,
+    "unit_id": "057197d9-2767-4225-af88-35f089e8ad40",
+    "unit_code": "DSA 3900",
+    "unit_title": "Data Science Project Proposal",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 140,
+    "unit_id": "4621af65-d08d-4568-bd3b-4167fbab54ce",
+    "unit_code": "DSA 4010",
+    "unit_title": "Big Data Analytics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 141,
+    "unit_id": "d203f077-f20b-42be-b625-6e74d124a78b",
+    "unit_code": "DSA 4020",
+    "unit_title": "Natural Language Processing",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 142,
+    "unit_id": "5ffb7205-d8be-48a8-a0e6-54b69dac0ca6",
+    "unit_code": "DSA 4030",
+    "unit_title": "Big Data Security and Ethics",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 143,
+    "unit_id": "4a511d09-80be-4a0c-b6a5-bdfe036fcd0f",
+    "unit_code": "DSA 4050",
+    "unit_title": "Deep Learning and Computer Vision",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 144,
+    "unit_id": "617458e3-439f-4725-b2c3-689a24cae7dd",
+    "unit_code": "DSA 4060",
+    "unit_title": "Recommender Systems",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 145,
+    "unit_id": "7ce2706c-ac99-4a7b-8fb4-7d7cb854b82d",
+    "unit_code": "DSA 4900",
+    "unit_title": "Data Science Project Implementation",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 146,
+    "unit_id": "81ff4856-e78c-4983-b3f5-7d92422e527e",
+    "unit_code": "DSA 4910",
+    "unit_title": "Data Science Internship",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 147,
+    "unit_id": "29916fb7-e2ae-4963-b998-e6dd8924e1d2",
+    "unit_code": "MTH 1040",
+    "unit_title": "Linear Algebra",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 148,
+    "unit_id": "7a94f3d6-6082-4d61-a0dc-75f9adcfc617",
+    "unit_code": "MTH 1050",
+    "unit_title": "Differential Equations",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 149,
+    "unit_id": "a5f53d0e-c322-4048-b3e2-6a4a2f615c96",
+    "unit_code": "MTH 1060",
+    "unit_title": "Analytical and Computational Techniques",
+    "unit_type": "Core",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 150,
+    "unit_id": "aaee2287-1c9b-45bb-b9b5-4eb94dd0d6b4",
+    "unit_code": "NSC 3304",
+    "unit_title": "Biology and the Environment",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 151,
+    "unit_id": "22620a40-1c56-4045-b871-c525d15464b7",
+    "unit_code": "PHL 3310",
+    "unit_title": "Ethics and Value Theory",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 152,
+    "unit_id": "3e7442db-defa-49a0-aa6c-030c5848fd47",
+    "unit_code": "ENG 1106",
+    "unit_title": "Composition I",
+    "unit_type": "Language Studies",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 153,
+    "unit_id": "a0acaea2-1b3d-430e-967a-828f4add21c9",
+    "unit_code": "FIL 1010",
+    "unit_title": "Fundamentals of Information Literacy",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 154,
+    "unit_id": "ad9dc6d7-fe38-4997-805a-12ac94b6afd4",
+    "unit_code": "ENG 2206",
+    "unit_title": "Composition II",
+    "unit_type": "Language Studies",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 155,
+    "unit_id": "ad878c5c-2fff-40ee-98f3-3d04f09a4f32",
+    "unit_code": "SEN 4800",
+    "unit_title": "Integrated Senior Seminar",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 156,
+    "unit_id": "81f3e859-c682-4d9e-9d60-e6fca9a90f43",
+    "unit_code": "BUS 1010",
+    "unit_title": "Introduction to Business Organizations",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 157,
+    "unit_id": "d41074d0-0fdf-46f0-b067-1900d4d75dcd",
+    "unit_code": "CMS 3700",
+    "unit_title": "Community Service",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 158,
+    "unit_id": "eb33f64c-4401-4fdd-b83a-7fceff64e23e",
+    "unit_code": "IST 1010",
+    "unit_title": "Introduction to Information Systems",
+    "unit_type": "Disciplinary General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 159,
+    "unit_id": "ac2016c3-5f5f-4ade-a5ed-06b9ff0bd4a1",
+    "unit_code": "SUS 1010",
+    "unit_title": "Strategies for University Success",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 160,
+    "unit_id": "62460b44-93f0-489e-8f99-b71652202134",
+    "unit_code": "MTH 1109",
+    "unit_title": "College Algebra",
+    "unit_type": "Disciplinary General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 161,
+    "unit_id": "67cb2d1e-a0cf-4108-8188-1267e4d21eaa",
+    "unit_code": "GRM 2000",
+    "unit_title": "Introduction to Research Methods",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 162,
+    "unit_id": "ab1288e3-89e5-420d-990e-3a925c06222e",
+    "unit_code": "ENV 2001",
+    "unit_title": "Sustainable Resource Management",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 163,
+    "unit_id": "cec8f2ff-2f1b-47b3-aad0-a1d0757d6b62",
+    "unit_code": "MGT 3010",
+    "unit_title": "Overview of Management Practice",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 164,
+    "unit_id": "a38e2e65-865b-4f9e-af3d-f62d5a9812d1",
+    "unit_code": "SOC 1101",
+    "unit_title": "Introduction to Sociology",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 165,
+    "unit_id": "531a21f9-e17d-485e-a274-da72f188893f",
+    "unit_code": "ANM 1010",
+    "unit_title": "History of Film Animation",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 166,
+    "unit_id": "b45d8c60-81ad-40e2-ba9e-a4797bb1a62e",
+    "unit_code": "ANM 1020",
+    "unit_title": "Fundamentals of Animation",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 167,
+    "unit_id": "b6ac000c-7d0f-4e69-b022-4209958edfd8",
+    "unit_code": "ANM 1030",
+    "unit_title": "Introduction to Drawing",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 168,
+    "unit_id": "60e74904-ea19-43b1-b61b-4f1583574615",
+    "unit_code": "ANM 1040",
+    "unit_title": "Character Design",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 169,
+    "unit_id": "4a2ce7af-aa39-4847-ac79-5d3a5d117363",
+    "unit_code": "ANM 1050",
+    "unit_title": "Cinema and Television Equipment Workshop",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 170,
+    "unit_id": "61310bf4-c016-498c-996c-2020b46ee664",
+    "unit_code": "ANM 1060",
+    "unit_title": "Illustration and Environment Design",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 171,
+    "unit_id": "d9a333df-b09c-4291-b0c7-244cd539af7b",
+    "unit_code": "ANM 1070",
+    "unit_title": "The Art of the Storyboard and Animatic Design",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 172,
+    "unit_id": "939ff4d4-cfcf-457d-961f-4b9be59d23ff",
+    "unit_code": "ANM 2010",
+    "unit_title": "Fundamentals of Scripting for Animation",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 173,
+    "unit_id": "14ea9a3b-9348-4c3c-aa18-062247298c7e",
+    "unit_code": "ANM 2020",
+    "unit_title": "Introduction to 2D and 3D Animation",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 174,
+    "unit_id": "023acf82-97ff-49ba-8292-e8634d2644b3",
+    "unit_code": "ANM 2040",
+    "unit_title": "Acting for Animators",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 175,
+    "unit_id": "b590a14c-6d3d-48c5-981d-74a91d9060ce",
+    "unit_code": "ANM 2050",
+    "unit_title": "Camera Language and Cinematography",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 176,
+    "unit_id": "a4fad887-79bc-488c-8d7e-fe6ec0e98651",
+    "unit_code": "ANM 2070",
+    "unit_title": "Theoretical Perspectives in Film and Animation",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 177,
+    "unit_id": "9ea67713-a174-4d9d-b265-231d67608e00",
+    "unit_code": "ANM 2080",
+    "unit_title": "Composition and Sound Design for Animation",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 178,
+    "unit_id": "48c998e7-db24-40d4-82b9-bf6b99a178b5",
+    "unit_code": "ANM 2090",
+    "unit_title": "Theories of Popular Media and Art",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 179,
+    "unit_id": "8fc3add9-d906-489c-823f-2f8d3b8da8c3",
+    "unit_code": "ANM 3000",
+    "unit_title": "Fundamentals of Compositing",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 180,
+    "unit_id": "a034487f-f518-4a06-b051-75187da82ae5",
+    "unit_code": "ANM 3010",
+    "unit_title": "Storyboarding and the Script",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 181,
+    "unit_id": "df276272-2da7-4b0b-ba91-7355f23dfc20",
+    "unit_code": "ANM 3015",
+    "unit_title": "Character Rigging",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 182,
+    "unit_id": "7d8dc995-fe2c-4f08-a710-50f203a74858",
+    "unit_code": "ANM 3040",
+    "unit_title": "Law and Ethics in the Animation Business",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 183,
+    "unit_id": "5c19588b-930f-420a-81ec-0bb75ce00e28",
+    "unit_code": "ANM 3060",
+    "unit_title": "The Business of Animation Content",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 184,
+    "unit_id": "b20d046c-7b24-4bd5-8e08-3960db14ba8b",
+    "unit_code": "ANM 4015",
+    "unit_title": "Aesthetics of the African Story",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 185,
+    "unit_id": "51e67f29-c0a5-4f9e-97b0-3e86f3b3c933",
+    "unit_code": "ANM 4020",
+    "unit_title": "3D Environment and Effects",
+    "unit_type": "Film Animation Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 186,
+    "unit_id": "7883c0bc-a8c4-49e0-a816-d5175241b51c",
+    "unit_code": "ANM 4030",
+    "unit_title": "Advanced 3D Animation",
+    "unit_type": "Film Animation Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 187,
+    "unit_id": "baeb4f62-ea31-4302-8f09-687dae2a6e41",
+    "unit_code": "ANM 4035",
+    "unit_title": "Advanced 2D Computer Animation",
+    "unit_type": "Film Animation Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 188,
+    "unit_id": "de4b58b0-a082-41bc-b693-612f78831a54",
+    "unit_code": "ANM 4045",
+    "unit_title": "3D Modeling and Design Methods",
+    "unit_type": "Film Animation Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 189,
+    "unit_id": "2fcc6a30-e078-474a-888d-6a8695f9306d",
+    "unit_code": "ANM 4050",
+    "unit_title": "Advanced Scripting for Animation and Production",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 190,
+    "unit_id": "fa49c32a-5b07-4274-9ef1-aa7ce30de2e9",
+    "unit_code": "ANM 4055",
+    "unit_title": "Digital Effects for Film and Television",
+    "unit_type": "Film Animation Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 191,
+    "unit_id": "0e7ea179-a784-4d54-89e4-326ac6ade118",
+    "unit_code": "ANM 4060",
+    "unit_title": "Senior Project and Portfolio Development",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 192,
+    "unit_id": "006c1994-9ff3-40b7-8c2e-b5be4b4e121e",
+    "unit_code": "ANM 4080",
+    "unit_title": "Interactive Design",
+    "unit_type": "Gaming Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 193,
+    "unit_id": "aa172d43-eb2c-4fc5-a429-e9e618dd53f2",
+    "unit_code": "ANM 4082",
+    "unit_title": "Virtual and Augmented Design",
+    "unit_type": "Gaming Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 194,
+    "unit_id": "f26d42b4-f736-4d2f-98e9-565009fab1ea",
+    "unit_code": "ANM 4085",
+    "unit_title": "Gaming Environment Design",
+    "unit_type": "Gaming Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 195,
+    "unit_id": "bcbe2093-f6c2-428f-9224-d93fac1d539e",
+    "unit_code": "ANM 4090",
+    "unit_title": "Artificial Intelligence in Gaming",
+    "unit_type": "Gaming Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 196,
+    "unit_id": "c34d373c-fd99-4a70-81e7-00ec0f1a69a6",
+    "unit_code": "ANM 4092",
+    "unit_title": "Game Programming",
+    "unit_type": "Gaming Concentration",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 197,
+    "unit_id": "f3cab2f6-b416-4f8c-a85c-f1f280b35fbe",
+    "unit_code": "ANM 4910",
+    "unit_title": "Internship",
+    "unit_type": "Core Upper Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 198,
+    "unit_id": "2e660338-7c46-47aa-bc8f-3cd0aa51277e",
+    "unit_code": "ANM2055",
+    "unit_title": "Introduction to Coding",
+    "unit_type": "Core Lower Level",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 199,
+    "unit_id": "cd08ffae-c315-49bf-84a5-824333c352bd",
+    "unit_code": "CMS 3700",
+    "unit_title": "Community Service",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 200,
+    "unit_id": "2f74bca0-c08e-4c3e-9d4f-f362f568583c",
+    "unit_code": "COM 1500",
+    "unit_title": "Intercultural Communication",
+    "unit_type": "School-Based General Education",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 201,
+    "unit_id": "ae8e8c49-4fca-4270-9315-ec5f04af6b85",
+    "unit_code": "ENG 1106",
+    "unit_title": "Composition I",
+    "unit_type": "Language Studies",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 202,
+    "unit_id": "f95d87b3-58fd-43c6-ab91-2be7555dd6d4",
+    "unit_code": "ENG 2206",
+    "unit_title": "Composition II",
+    "unit_type": "Language Studies",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 203,
+    "unit_id": "3bad05f9-9776-4eaa-9d74-c58522565dca",
+    "unit_code": "FIL 1010",
+    "unit_title": "Fundamentals of Information Literacy",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 204,
+    "unit_id": "d65fabff-c295-4292-803a-27638f29b4fc",
+    "unit_code": "GRM 2000",
+    "unit_title": "Introduction to Research Methods",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 205,
+    "unit_id": "300170b6-c4d2-450a-82b1-0e64573e3fd2",
+    "unit_code": "IST 1010",
+    "unit_title": "Introduction to Information Systems",
+    "unit_type": "Disciplinary General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 206,
+    "unit_id": "dfc0cdaa-7277-4601-bdee-515a080f281c",
+    "unit_code": "LIT 4785",
+    "unit_title": "African Authors Seminar",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 207,
+    "unit_id": "8a42bc13-b158-41f1-a42c-8d7983c1de66",
+    "unit_code": "MTH 1109",
+    "unit_title": "College Algebra",
+    "unit_type": "Disciplinary General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 208,
+    "unit_id": "6a1b4da5-dd43-427b-a809-53c5d1bb954e",
+    "unit_code": "PSY 3135",
+    "unit_title": "Psychology of Communication",
+    "unit_type": "School-Based General Education Elective",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 209,
+    "unit_id": "8a7c104d-775c-4848-8aae-07f2c4b61f61",
+    "unit_code": "SEN 4800",
+    "unit_title": "Integrated Senior Seminar",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  },
+  {
+    "number": 210,
+    "unit_id": "25ca3eda-0dc2-4998-97ad-6bde878541bb",
+    "unit_code": "SUS 1010",
+    "unit_title": "Strategies for University Success",
+    "unit_type": "Signature",
+    "credit_hours": null,
+    "content_status": "Pending content creation",
+    "preserve_separate_record": true
+  }
+]
