@@ -105,8 +105,7 @@ footer{text-align:center;padding:25px;background:var(--navy);color:white;margin-
 
 <section class="panel">
 <h2>Curriculum verification</h2>
-<p>Programme listings and course units are displayed according to the records available in the academic database. A listed programme does not automatically mean its curriculum has been officially verified.</p>
-<p><span class="tag status">Unverified / Pending validation</span> means the curriculum still requires confirmation against an official institutional document.</p>
+
 </section>
 </main>
 <footer>
@@ -225,7 +224,7 @@ async function showProgramme(p,inst){
   <p><strong>Institution type:</strong> ${safe(inst?.institution_type||'Not specified')}</p>
   <p><strong>Qualification:</strong> ${safe(p.qualification_level||'Not specified')}</p>
   <p><strong>Duration:</strong> ${safe(p.duration_years??'Not specified')} ${p.duration_years?'years':''}</p>
-  <p><strong>Curriculum status:</strong> ${safe(p.curriculum_status||'Not specified')}</p>
+  
   ${p.curriculum_source_url?'<p><a target="_blank" rel="noopener" href="'+safe(p.curriculum_source_url)+'">View curriculum source</a></p>':''}`;
  $('units').innerHTML='<p class="muted">Loading available units...</p>';
  $('details').scrollIntoView({behavior:'smooth'});
