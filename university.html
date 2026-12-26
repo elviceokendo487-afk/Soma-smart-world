@@ -3,112 +3,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>University Learning Materials | SOMA SMART WORLD Kenya</title>
-<meta name="description" content="Explore university textbooks, academic notes, study guides and past examination papers.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://elviceokendo487-afk.github.io/Soma-smart-world/university.html">
-<meta name="theme-color" content="#071a35">
-<meta property="og:title" content="University | SOMA SMART WORLD">
-<meta property="og:description" content="Explore university textbooks, academic notes, study guides and past examination papers.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://elviceokendo487-afk.github.io/Soma-smart-world/university.html">
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"CollectionPage",
- "name":"University Learning Materials",
- "description":"Explore university textbooks, academic notes, study guides and past examination papers.",
- "url":"https://elviceokendo487-afk.github.io/Soma-smart-world/university.html",
- "isPartOf":{
-   "@type":"WebSite",
-   "name":"SOMA SMART WORLD",
-   "url":"https://elviceokendo487-afk.github.io/Soma-smart-world/"
- }
-}
-</script>
+<title>University Learning Portal | SOMA SMART WORLD</title>
+<meta name="description" content="Explore Kenyan universities, academic programmes, course units and study resources at SOMA SMART WORLD.">
+<link rel="icon" href="./logo.png">
 <style>
+:root{--navy:#101b35;--gold:#d5a83e;--bg:#f4f6fa;--ink:#202b40}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#243247;line-height:1.7}
-header{background:#071a35;color:white;padding:22px 16px;text-align:center}
-header h1{margin:5px 0;color:#ffc857}
-header p{margin:0}
-nav{background:#102b50;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-main{max-width:900px;margin:30px auto;padding:20px}
-.content{background:white;padding:28px;border-radius:12px;box-shadow:0 4px 18px #00000010}
-h2{color:#102b50}
-.topics{background:#fff8e5;padding:16px;border-left:4px solid #ffc857;border-radius:6px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-block;background:#102b50;color:white;text-decoration:none;padding:12px 20px;border-radius:7px;font-weight:bold}
-.btn.gold{background:#ffc857;color:#071a35}
-.notice{background:#eef4fb;padding:15px;border-radius:8px;margin-top:20px}
-footer{text-align:center;background:#071a35;color:white;padding:22px;margin-top:35px}
-footer a{color:#ffc857}
-
-.main-menu{
-display:flex;
-justify-content:center;
-align-items:center;
-flex-wrap:wrap;
-gap:8px;
-padding:12px;
-background:#102b50;
-}
-.main-menu a{
-display:inline-block;
-color:white;
-text-decoration:none;
-padding:9px 12px;
-border-radius:6px;
-font-weight:bold;
-font-size:14px;
-}
-.main-menu a:hover,.main-menu a:focus{
-background:#ffc857;
-color:#071a35;
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;color:var(--gold)}
+nav{background:#172746;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:6px 9px;display:inline-block;font-size:14px}
+main{max-width:1100px;margin:25px auto;padding:0 15px}
+.hero,.panel{background:white;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 15px #15233b12}
+.hero{background:linear-gradient(120deg,#101b35,#263e64);color:white}
+.hero h2{color:var(--gold);margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#ffffff15;padding:14px;border-radius:10px}
+.stat strong{display:block;font-size:25px;color:var(--gold)}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+input,select{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:9px;font-size:15px;background:white}
+button,.btn{background:var(--navy);color:white;padding:11px 16px;border:0;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#304a75}
+.gold{background:var(--gold);color:#17223a}
+.muted{color:#667085;font-size:13px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;margin-top:17px}
+.item{background:white;border:1px solid #e2e6ed;padding:17px;border-radius:11px}
+.item h3{margin:0 0 9px;color:#172746}
+.item p{font-size:14px;line-height:1.5}
+.tag{display:inline-block;background:#edf1f7;color:#263e64;padding:5px 8px;border-radius:6px;font-size:12px;margin:3px}
+.status{background:#fff5d9;color:#76530b}
+#details{display:none}
+.unit{padding:13px;border-bottom:1px solid #e4e8ef}
+.unit:last-child{border:0}
+footer{text-align:center;padding:25px;background:var(--navy);color:white;margin-top:40px}
+@media(max-width:600px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header>
-<p>LEARN • READ • GROW</p>
 <h1>SOMA SMART WORLD</h1>
-<p>Your Knowledge, Your Future</p>
+<p>Learn. Read. Grow.</p>
+<strong>University Learning Portal</strong>
 </header>
 <nav>
-<div class="main-menu">
 <a href="index.html">Home</a>
-<a href="primary-school.html">Primary School</a>
+<a href="primary-school.html">Primary</a>
 <a href="high-school.html">High School</a>
 <a href="university.html">University</a>
 <a href="tvet.html">TVET</a>
 <a href="storybooks.html">Storybooks</a>
 <a href="novels.html">Novels</a>
-<a href="about.html">About Us</a>
+<a href="about.html">About</a>
 <a href="index.html#account">Student Account</a>
-</div></nav>
+</nav>
 <main>
-<article class="content">
-<h2>University Learning Materials</h2>
-<p>A learning resource destination for university students looking for academic reading materials and study support.</p>
-<h2>Explore University Resources</h2>
-<p>Lecture notes, academic textbooks, revision guides, research learning resources and past papers.</p>
-<p>Our goal is to make educational reading and learning resources easier to discover through SOMA SMART WORLD.</p>
-<div class="notice">
-<strong>Access to learning materials</strong>
-<p>Some materials are protected and require a registered account with active membership. Please sign in to explore the available resources in the library.</p>
+<section class="hero">
+<h2>Explore University Education</h2>
+<p>Discover institutions, academic programmes, course units and available learning materials in one place.</p>
+<div class="stats">
+<div class="stat"><strong id="institutionCount">—</strong>Institutions</div>
+<div class="stat"><strong id="programmeCount">—</strong>Programmes</div>
+<div class="stat"><strong id="unitCount">—</strong>Imported units</div>
 </div>
-<div class="actions">
-<a class="btn gold" href="index.html#account">Student Login / Register</a>
-<a class="btn" href="index.html#books">Explore All Categories</a>
+</section>
+
+<section class="panel">
+<h2>Find an institution or programme</h2>
+<div class="controls">
+<input id="search" placeholder="Search institution or programme...">
+<select id="institutionFilter">
+<option value="">All institutions</option>
+</select>
 </div>
-</article>
+<p class="muted" id="message">Connecting to the academic catalogue...</p>
+<div id="results" class="results"></div>
+<div style="text-align:center;margin-top:18px">
+<button id="more" style="display:none">Load more programmes</button>
+</div>
+</section>
+
+<section class="panel" id="details">
+<button id="back">← Back to programmes</button>
+<h2 id="programmeTitle"></h2>
+<div id="programmeInfo"></div>
+<h3>Course units and semesters</h3>
+<div id="units"><p class="muted">Loading course units...</p></div>
+</section>
+
+<section class="panel">
+<h2>Curriculum verification</h2>
+<p>Programme listings and course units are displayed according to the records available in the academic database. A listed programme does not automatically mean its curriculum has been officially verified.</p>
+<p><span class="tag status">Unverified / Pending validation</span> means the curriculum still requires confirmation against an official institutional document.</p>
+</section>
 </main>
 <footer>
 <p>© 2026 SOMA SMART WORLD</p>
 <p>Learn. Read. Grow.</p>
-<a href="https://wa.me/254759316546">Official Support</a>
+<a style="color:#e8c66e" href="https://wa.me/254759316546">Official Support</a>
 </footer>
+
+<script type="module">
+import {createClient} from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL='https://xqeyjckgpxenbprwmpsj.supabase.co';
+const SUPABASE_KEY='sb_publishable_fcz_CBH1IL--r7v-XFRgPA_hj0hs1P5';
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+let institutions=[],programmes=[],filtered=[],page=0;
+const PAGE_SIZE=60;
+
+function safe(value){
+ const d=document.createElement('div');
+ d.textContent=value??'';
+ return d.innerHTML;
+}
+function statusTag(value){
+ const v=value||'Not specified';
+ return '<span class="tag status">'+safe(v)+'</span>';
+}
+
+async function loadAll(table,columns,order){
+ let rows=[],start=0;
+ while(true){
+  const {data,error}=await db.from(table).select(columns)
+   .order(order,{ascending:true}).range(start,start+999);
+  if(error)throw error;
+  rows=rows.concat(data||[]);
+  if(!data||data.length<1000)break;
+  start+=1000;
+ }
+ return rows;
+}
+
+async function initialise(){
+ try{
+  $('message').textContent='Loading institutions and programmes...';
+  const [inst,progs,unitCount]=await Promise.all([
+   loadAll('academic_institutions','id,name,institution_type,website','name'),
+   loadAll('academic_programmes',
+    'id,institution_id,programme_title,qualification_level,duration_years,verification_status,curriculum_status,curriculum_source_url',
+    'programme_title'),
+   db.from('academic_programme_units').select('*',{count:'exact',head:true})
+  ]);
+  institutions=inst||[];
+  programmes=progs||[];
+  $('institutionCount').textContent=institutions.length;
+  $('programmeCount').textContent=programmes.length;
+  $('unitCount').textContent=unitCount.count??'—';
+
+  const select=$('institutionFilter');
+  institutions.forEach(i=>{
+   const option=document.createElement('option');
+   option.value=i.id;
+   option.textContent=i.name;
+   select.appendChild(option);
+  });
+  applyFilters();
+  $('message').textContent='Catalogue loaded. Showing '+programmes.length+' programmes.';
+ }catch(error){
+  $('message').textContent='Could not load catalogue: '+error.message+
+   '. Check Supabase read permissions and database connection.';
+ }
+}
+
+function applyFilters(){
+ const q=$('search').value.trim().toLowerCase();
+ const institution=$('institutionFilter').value;
+ filtered=programmes.filter(p=>{
+  const inst=institutions.find(i=>i.id===p.institution_id);
+  const text=(p.programme_title+' '+(inst?.name||'')).toLowerCase();
+  return (!q||text.includes(q))&&(!institution||p.institution_id===institution);
+ });
+ page=0;
+ render();
+}
+function render(){
+ const container=$('results');
+ container.innerHTML='';
+ const slice=filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+ if(!slice.length){
+  container.innerHTML='<p>No matching programmes found.</p>';
+ }
+ slice.forEach(p=>{
+  const inst=institutions.find(i=>i.id===p.institution_id);
+  const card=document.createElement('div');
+  card.className='item';
+  card.innerHTML=`
+   <h3>${safe(p.programme_title)}</h3>
+   <p><strong>${safe(inst?.name||'Institution not listed')}</strong></p>
+   <p>${safe(p.qualification_level||'Qualification not specified')}
+   ${p.duration_years? ' · '+safe(p.duration_years)+' years':''}</p>
+   ${statusTag(p.verification_status||p.curriculum_status)}
+   <p><button class="open">View programme</button></p>`;
+  card.querySelector('button').addEventListener('click',()=>showProgramme(p,inst));
+  container.appendChild(card);
+ });
+ $('more').style.display=(page+1)*PAGE_SIZE<filtered.length?'inline-block':'none';
+ $('message').textContent='Showing '+Math.min((page+1)*PAGE_SIZE,filtered.length)+' of '+filtered.length+' matching programmes.';
+}
+
+async function showProgramme(p,inst){
+ $('details').style.display='block';
+ $('programmeTitle').textContent=p.programme_title;
+ $('programmeInfo').innerHTML=`
+  <p><strong>Institution:</strong> ${safe(inst?.name||'Not listed')}</p>
+  <p><strong>Institution type:</strong> ${safe(inst?.institution_type||'Not specified')}</p>
+  <p><strong>Qualification:</strong> ${safe(p.qualification_level||'Not specified')}</p>
+  <p><strong>Duration:</strong> ${safe(p.duration_years??'Not specified')} ${p.duration_years?'years':''}</p>
+  <p><strong>Curriculum status:</strong> ${safe(p.curriculum_status||'Not specified')}</p>
+  ${p.curriculum_source_url?'<p><a target="_blank" rel="noopener" href="'+safe(p.curriculum_source_url)+'">View curriculum source</a></p>':''}`;
+ $('units').innerHTML='<p class="muted">Loading available units...</p>';
+ $('details').scrollIntoView({behavior:'smooth'});
+ try{
+  const {data:years,error:e1}=await db.from('academic_programme_years')
+   .select('id,year_number,year_label').eq('programme_id',p.id)
+   .order('year_number');
+  if(e1)throw e1;
+  const yearRows=years||[];
+  let semesters=[];
+  if(yearRows.length){
+   const {data,error}=await db.from('academic_programme_semesters')
+    .select('id,programme_year_id,semester_number,semester_name')
+    .in('programme_year_id',yearRows.map(y=>y.id))
+    .order('semester_number');
+   if(error)throw error;
+   semesters=data||[];
+  }
+  let units=[];
+  if(semesters.length){
+   const {data,error}=await db.from('academic_programme_units')
+    .select('id,semester_id,unit_code,unit_title,unit_type,credit_hours,curriculum_status')
+    .in('semester_id',semesters.map(s=>s.id))
+    .order('unit_code');
+   if(error)throw error;
+   units=data||[];
+  }
+  // Also include units linked directly through curriculum sources
+  // where no year or semester has been officially assigned.
+  const {data:sources,error:sourceError}=await db.from('academic_curriculum_sources')
+   .select('id').eq('programme_id',p.id);
+  if(sourceError)throw sourceError;
+  const sourceIds=(sources||[]).map(s=>s.id);
+  if(sourceIds.length){
+   const {data:extra,error}=await db.from('academic_programme_units')
+    .select('id,semester_id,unit_code,unit_title,unit_type,credit_hours,curriculum_status')
+    .in('source_id',sourceIds);
+   if(error)throw error;
+   const known=new Set(units.map(u=>u.id));
+   (extra||[]).forEach(u=>{if(!known.has(u.id))units.push(u)});
+  }
+  if(!units.length){
+   $('units').innerHTML='<p>No imported course units are currently linked to this programme. More curricula are being researched.</p>';
+   return;
+  }
+  const ids=units.map(u=>u.id);
+  const {data:notes,error:noteError}=await db.from('academic_unit_content')
+   .select('unit_id,introduction,content_title,lecture_notes,content_status')
+   .in('unit_id',ids);
+  if(noteError)throw noteError;
+  const noteMap=new Map((notes||[]).map(n=>[n.unit_id,n]));
+  $('units').innerHTML='';
+  units.forEach(u=>{
+   const semester=semesters.find(s=>s.id===u.semester_id);
+   const year=semester&&yearRows.find(y=>y.id===semester.programme_year_id);
+   const note=noteMap.get(u.id);
+   const el=document.createElement('div');
+   el.className='unit';
+   el.innerHTML=`
+    <strong>${safe(u.unit_code||'Unit')}</strong> — ${safe(u.unit_title)}
+    <p class="muted">${safe(year?.year_label||'Year not specified')}
+    ${semester?' · '+safe(semester.semester_name):' · Semester not specified'}
+    ${u.credit_hours?' · '+safe(u.credit_hours)+' credits':''}</p>
+    ${statusTag(u.curriculum_status||'Pending validation')}
+    ${note?'<details><summary>Open available study notes</summary><h4>'+safe(note.content_title||'Study notes')+'</h4><p>'+safe(note.introduction||'')+'</p><div style="white-space:pre-wrap">'+safe(note.lecture_notes||'')+'</div></details>':'<p class="muted">Study notes not yet available for this unit.</p>'}`;
+   $('units').appendChild(el);
+  });
+ }catch(error){
+  $('units').textContent='Could not load course units: '+error.message;
+ }
+}
+
+$('search').addEventListener('input',applyFilters);
+$('institutionFilter').addEventListener('change',applyFilters);
+$('more').addEventListener('click',()=>{page++;render()});
+$('back').addEventListener('click',()=>{
+ $('details').style.display='none';
+ $('results').scrollIntoView({behavior:'smooth'});
+});
+initialise();
+</script>
 </body>
 </html>
