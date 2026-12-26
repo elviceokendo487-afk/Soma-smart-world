@@ -843,6 +843,196 @@ output.appendChild(heading);
   });
 
 
+
+  // SOMA_ALL_GROUP_UPLOAD_V1
+  {
+    const panel = document.createElement('section');
+    panel.className = 'panel';
+    panel.id = 'soma-all-group-upload';
+    panel.innerHTML = '<h3>Upload Courses and University Materials</h3><p>Register courses, course codes, units and upload PDF materials.</p>';
+
+    const field = (label, element) => {
+      const wrap = document.createElement('label');
+      wrap.style.cssText = 'display:block;margin:10px 0;font-weight:600';
+      wrap.append(label);
+      element.style.cssText = 'display:block;width:100%;padding:11px;margin-top:5px;box-sizing:border-box';
+      wrap.append(element);
+      panel.append(wrap);
+      return element;
+    };
+
+    const makeInput = (placeholder, type='text') => {
+      const el = document.createElement('input');
+      el.type = type;
+      el.placeholder = placeholder;
+      return el;
+    };
+
+    const group = field('Academic group', document.createElement('select'));
+    const level = field('Institution / academic level', document.createElement('select'));
+    const courseCode = field('Course code', makeInput('e.g. CSC 101'));
+    const courseName = field('Programme / course name', makeInput('Enter course name'));
+    const unitCode = field('Unit code (optional)', makeInput('e.g. CSC 101'));
+    const unitName = field('Unit name (optional)', makeInput('Enter unit name'));
+    const pdf = field('Upload PDF (optional)', makeInput('', 'file'));
+    pdf.accept = '.pdf,.doc,.docx,.ppt,.pptx';
+
+    const message = document.createElement('p');
+    message.style.cssText = 'white-space:pre-wrap';
+    panel.append(message);
+
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.textContent = 'SAVE COURSE AND UPLOAD MATERIAL';
+    save.style.cssText = 'padding:13px 18px;background:#123b68;color:white;border:0;border-radius:8px;font-weight:bold;width:100%;cursor:pointer';
+    panel.append(save);
+
+    const option = (value, label) => {
+      const o = document.createElement('option');
+      o.value = value;
+      o.textContent = label;
+      return o;
+    };
+
+    group.append(option('', 'Choose academic group'));
+    level.append(option('', 'Choose institution / level'));
+
+    async function loadGroups() {
+      const {data, error} = await supabase
+        .from('academic_groups')
+        .select('id,name')
+        .order('name');
+
+      if (error) throw error;
+
+      for (const item of data || []) {
+        group.append(option(item.id, item.name));
+      }
+    }
+
+    async function loadLevels() {
+      level.replaceChildren(option('', 'Choose institution / level'));
+      if (!group.value) return;
+
+      const {data, error} = await supabase
+        .from('academic_levels')
+        .select('id,name,group_id')
+        .eq('group_id', group.value)
+        .order('name');
+
+      if (error) throw error;
+
+      for (const item of data || []) {
+        level.append(option(item.id, item.name));
+      }
+    }
+
+    group.addEventListener('change', () => {
+      loadLevels().catch(e => message.textContent = e.message);
+    });
+
+    save.addEventListener('click', async () => {
+      save.disabled = true;
+      try {
+        if (!group.value || !level.value || !courseName.value.trim()) {
+          throw new Error('Choose an academic group, level and enter a course name.');
+        }
+
+        message.textContent = 'Saving course...';
+
+        const code = courseCode.value.trim();
+        const title = courseName.value.trim();
+        const storedCourseName = code ? code + ' — ' + title : title;
+
+        let {data: course, error} = await supabase
+          .from('academic_courses')
+          .insert({
+            level_id: level.value,
+            name: storedCourseName
+          })
+          .select('id,name')
+          .single();
+
+        if (error) throw error;
+
+        let unitId = null;
+
+        if (unitName.value.trim()) {
+          const unitResult = await supabase
+            .from('academic_units')
+            .insert({
+              course_id: course.id,
+              name: unitName.value.trim(),
+              code: unitCode.value.trim() || null
+            })
+            .select('id')
+            .single();
+
+          if (unitResult.error) throw unitResult.error;
+          unitId = unitResult.data.id;
+        }
+
+        if (pdf.files && pdf.files[0]) {
+          const f = pdf.files[0];
+          const safeName = f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const path = 'academic/' + group.value + '/' + Date.now() + '-' + safeName;
+
+          message.textContent = 'Uploading material...';
+
+          const upload = await supabase.storage
+            .from('learning-library')
+            .upload(path, f, {upsert:false});
+
+          if (upload.error) throw upload.error;
+
+          const {data: groupRow} = await supabase
+            .from('academic_groups')
+            .select('name')
+            .eq('id', group.value)
+            .single();
+
+          const {error: rowError} = await supabase
+            .from('library_items')
+            .insert({
+              title: f.name,
+              category: 'Study Guides',
+              storage_path: path,
+              group_name: groupRow?.name || 'Academic',
+              academic_level_id: level.value,
+              course_id: course.id,
+              unit_id: unitId
+            });
+
+          if (rowError) {
+            await supabase.storage.from('learning-library').remove([path]);
+            throw rowError;
+          }
+        }
+
+        message.textContent = 'SUCCESS: Course saved' +
+          (unitId ? ', unit saved' : '') +
+          (pdf.files?.[0] ? ', material uploaded' : '') +
+          '.';
+
+        courseCode.value = '';
+        courseName.value = '';
+        unitCode.value = '';
+        unitName.value = '';
+        pdf.value = '';
+
+      } catch (e) {
+        message.textContent = 'UPLOAD ERROR: ' + (e.message || String(e));
+      } finally {
+        save.disabled = false;
+      }
+    });
+
+    output.appendChild(panel);
+    loadGroups().catch(e => message.textContent = 'Could not load academic groups: ' + e.message);
+  }
+  // END SOMA_ALL_GROUP_UPLOAD_V1
+
+
   // SOMA_ADMIN_CONTENT_MANAGER
   const adminContentPanel=document.createElement('div');
   adminContentPanel.className='panel';
