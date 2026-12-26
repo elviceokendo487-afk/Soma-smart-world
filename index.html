@@ -1922,7 +1922,7 @@ output.appendChild(back);
 output.appendChild(makeElement('h3',group+' Learning Materials'));
 
 const materials=data.filter(item=>{
-if(courseId)return item.academic_course_id===courseId&&(!unitId||item.academic_unit_id===unitId);
+if(courseId)return (item.course_id||item.academic_course_id)===courseId&&(!unitId||(item.unit_id||item.academic_unit_id)===unitId);
 return item.group_name===group;
 });
 
