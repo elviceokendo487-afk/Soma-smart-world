@@ -91,6 +91,18 @@ footer{text-align:center;padding:25px;background:var(--navy);color:white;margin-
 <div id="units"><p class="muted">Loading course units...</p></div>
 </section>
 
+
+<section class="panel" id="unitSearchPanel">
+<h2>Search All Course Units</h2>
+<p>Search by course code or unit name across the available national catalogue.</p>
+<div class="controls">
+<input id="unitSearchInput" placeholder="Enter course code or unit name...">
+<button id="unitSearchButton">Search Units</button>
+</div>
+<p class="muted" id="unitSearchMessage">Search all imported course units.</p>
+<div id="unitSearchResults" class="results"></div>
+</section>
+
 <section class="panel">
 <h2>Curriculum verification</h2>
 <p>Programme listings and course units are displayed according to the records available in the academic database. A listed programme does not automatically mean its curriculum has been officially verified.</p>
@@ -286,7 +298,74 @@ async function showProgramme(p,inst){
  }
 }
 
+
+async function searchAllUnits(){
+ const q=$('unitSearchInput').value.trim();
+ const output=$('unitSearchResults');
+ const message=$('unitSearchMessage');
+
+ if(!q){
+  message.textContent='Enter a course code or unit name.';
+  output.innerHTML='';
+  return;
+ }
+
+ message.textContent='Searching imported course units...';
+ output.innerHTML='';
+
+ try{
+  const pattern='%'+q+'%';
+
+  const [byCode,byName]=await Promise.all([
+   db.from('academic_programme_units')
+    .select('id,unit_code,unit_title,unit_type,credit_hours,curriculum_status')
+    .ilike('unit_code',pattern).limit(60),
+   db.from('academic_programme_units')
+    .select('id,unit_code,unit_title,unit_type,credit_hours,curriculum_status')
+    .ilike('unit_title',pattern).limit(60)
+  ]);
+
+  if(byCode.error)throw byCode.error;
+  if(byName.error)throw byName.error;
+
+  const unique=new Map();
+  [...(byCode.data||[]),...(byName.data||[])].forEach(u=>{
+   unique.set(u.id,u);
+  });
+
+  const results=[...unique.values()];
+
+  if(!results.length){
+   message.textContent='No matching imported units found. More curricula are being researched.';
+   return;
+  }
+
+  results.forEach(u=>{
+   const card=document.createElement('div');
+   card.className='item';
+   card.innerHTML=
+    '<h3>'+safe(u.unit_code||'Code not specified')+'</h3>'+
+    '<p><strong>'+safe(u.unit_title||'Untitled unit')+'</strong></p>'+
+    '<p>Unit type: '+safe(u.unit_type||'Not specified')+'</p>'+
+    '<p>Credits: '+safe(u.credit_hours??'Not specified')+'</p>'+
+    statusTag(u.curriculum_status||'Pending validation');
+   output.appendChild(card);
+  });
+
+  message.textContent='Found '+results.length+
+   ' matching imported units.';
+
+ }catch(error){
+  message.textContent='Unit search error: '+error.message;
+ }
+}
+
 $('search').addEventListener('input',applyFilters);
+$('unitSearchButton').addEventListener('click',searchAllUnits);
+$('unitSearchInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')searchAllUnits();
+});
+
 $('institutionFilter').addEventListener('change',applyFilters);
 $('more').addEventListener('click',()=>{page++;render()});
 $('back').addEventListener('click',()=>{
