@@ -844,6 +844,28 @@ output.appendChild(heading);
 
 
 
+  // SOMA LEARNING MATERIALS CENTRE
+  const learningCentre = document.createElement('section');
+  learningCentre.className = 'panel';
+  learningCentre.innerHTML = `
+    <h2>SOMA LEARNING MATERIALS CENTRE</h2>
+    <p>One organised place to upload, search and manage learning materials.</p>
+    <p><strong>UNIVERSITIES · KMTC · TVET · OTHER GROUPS</strong></p>
+  `;
+
+  function addLearningCentreSection(label, element, open = false) {
+    const details = document.createElement('details');
+    details.style.cssText = 'border:1px solid #d5dbe5;border-radius:10px;padding:12px;margin:12px 0;';
+    details.open = open;
+
+    const summary = document.createElement('summary');
+    summary.textContent = label;
+    summary.style.cssText = 'cursor:pointer;font-weight:700;padding:6px;';
+
+    details.append(summary, element);
+    learningCentre.appendChild(details);
+  }
+
   // SOMA_ALL_GROUP_UPLOAD_V1
   {
     const panel = document.createElement('section');
@@ -876,6 +898,7 @@ output.appendChild(heading);
     const unitName = field('Unit name (optional)', makeInput('Enter unit name'));
     const pdf = field('Upload PDF (optional)', makeInput('', 'file'));
     pdf.accept = '.pdf,.doc,.docx,.ppt,.pptx';
+    pdf.multiple = true;
 
     const message = document.createElement('p');
     message.style.cssText = 'white-space:pre-wrap';
@@ -972,46 +995,50 @@ output.appendChild(heading);
           unitId = unitResult.data.id;
         }
 
-        if (pdf.files && pdf.files[0]) {
-          const f = pdf.files[0];
-          const safeName = f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-          const path = 'academic/' + group.value + '/' + Date.now() + '-' + safeName;
-
-          message.textContent = 'Uploading material...';
-
-          const upload = await supabase.storage
-            .from('learning-library')
-            .upload(path, f, {upsert:false});
-
-          if (upload.error) throw upload.error;
-
+        if (pdf.files && pdf.files.length) {
           const {data: groupRow} = await supabase
             .from('academic_groups')
             .select('name')
             .eq('id', group.value)
             .single();
 
-          const {error: rowError} = await supabase
-            .from('library_items')
-            .insert({
-              title: f.name,
-              category: 'Study Guides',
-              storage_path: path,
-              group_name: groupRow?.name || 'Academic',
-              academic_level_id: level.value,
-              course_id: course.id,
-              unit_id: unitId
-            });
+          const files = Array.from(pdf.files);
 
-          if (rowError) {
-            await supabase.storage.from('learning-library').remove([path]);
-            throw rowError;
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            const safeName = f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+            const path = 'academic/' + group.value + '/' + Date.now() + '-' + i + '-' + safeName;
+
+            message.textContent = 'Uploading material ' + (i + 1) + ' of ' + files.length + '...';
+
+            const upload = await supabase.storage
+              .from('learning-library')
+              .upload(path, f, {upsert:false});
+
+            if (upload.error) throw upload.error;
+
+            const {error: rowError} = await supabase
+              .from('library_items')
+              .insert({
+                title: f.name,
+                category: 'Study Guides',
+                storage_path: path,
+                group_name: groupRow?.name || 'Academic',
+                academic_level_id: level.value,
+                course_id: course.id,
+                unit_id: unitId
+              });
+
+            if (rowError) {
+              await supabase.storage.from('learning-library').remove([path]);
+              throw rowError;
+            }
           }
         }
 
         message.textContent = 'SUCCESS: Course saved' +
           (unitId ? ', unit saved' : '') +
-          (pdf.files?.[0] ? ', material uploaded' : '') +
+          (pdf.files?.length ? ', ' + pdf.files.length + ' materials uploaded' : '') +
           '.';
 
         courseCode.value = '';
@@ -1027,7 +1054,7 @@ output.appendChild(heading);
       }
     });
 
-    output.appendChild(panel);
+    addLearningCentreSection('1. Add course, unit and upload materials', panel, true);
     loadGroups().catch(e => message.textContent = 'Could not load academic groups: ' + e.message);
   }
   // END SOMA_ALL_GROUP_UPLOAD_V1
@@ -1208,7 +1235,7 @@ output.appendChild(heading);
   refreshAdminContentButton.onclick=refreshAdminContent;
   adminContentPanel.appendChild(refreshAdminContentButton);
 
-  output.appendChild(adminContentPanel);
+  addLearningCentreSection('2. Search and manage uploaded materials', adminContentPanel);
   refreshAdminContent().catch(error=>{
     adminContentStatus.textContent='Content manager error: '+error.message;
   });
@@ -1314,6 +1341,7 @@ descriptionInput.placeholder='Short description';
 const fileInput=document.createElement('input');
 fileInput.type='file';
 fileInput.accept='.pdf,application/pdf';
+fileInput.multiple=true;
 fileInput.required=true;
 
 const uploadButton=document.createElement('button');
@@ -1335,7 +1363,7 @@ uploadButton,
 uploadMessage
 );
 
-output.appendChild(panel);
+addLearningCentreSection('3. Upload documents to an existing course or unit', panel);
 loadAcademicUploadGroups().catch(error=>{
  console.error('Academic groups loading failed:',error);
  uploadMessage.textContent='Could not load academic groups: '+error.message;
@@ -1344,22 +1372,22 @@ loadAcademicUploadGroups().catch(error=>{
 
 uploadButton.onclick=async function(){
 const title=titleInput.value.trim();
-const file=fileInput.files[0];
+const files=Array.from(fileInput.files||[]);
 
-if(!title || !file){
-uploadMessage.textContent='Enter a title and select a PDF file.';
-return;
-}
-
-if(file.type!=='application/pdf' && !file.name.toLowerCase().endsWith('.pdf')){
-uploadMessage.textContent='Please select a PDF file.';
+if(!title || !files.length){
+uploadMessage.textContent='Enter a title and select one or more PDF files.';
 return;
 }
 
 const maxSize=50*1024*1024;
+const invalid=files.filter(file=>
+(file.type!=='application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) ||
+file.size>maxSize
+);
 
-if(file.size>maxSize){
-uploadMessage.textContent='File is too large. The Free plan allows up to 50 MB per file.';
+if(invalid.length){
+uploadMessage.textContent='Invalid PDF or file larger than 50 MB: '+
+invalid.map(file=>file.name).join(', ');
 return;
 }
 
@@ -1376,8 +1404,6 @@ return;
 }
 
 uploadButton.disabled=true;
-uploadMessage.textContent='Preparing upload...';
-
 let progressBar=panel.querySelector('progress');
 
 if(!progressBar){
@@ -1388,13 +1414,30 @@ progressBar.style.width='100%';
 panel.insertBefore(progressBar,uploadMessage.nextSibling);
 }
 
-progressBar.value=0;
+const uploadedFiles=[];
 
+try{
+for(let i=0;i<files.length;i++){
+const file=files[i];
+const baseName=file.name.replace(/\.pdf$/i,'');
+const materialTitle=files.length===1 ? title : title+' — '+baseName;
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-const storagePath=currentUser.id+'/'+Date.now()+'-'+safeName;
+const storagePath=currentUser.id+'/'+Date.now()+'-'+i+'-'+safeName;
 
+progressBar.value=0;
+uploadMessage.textContent='Preparing file '+(i+1)+' of '+files.length+': '+file.name;
+
+await new Promise((resolve,reject)=>{
+let settled=false;
 let upload;
-try {
+
+const fail=error=>{
+if(settled)return;
+settled=true;
+reject(error);
+};
+
+try{
 upload=new tus.Upload(file,{
 endpoint:SUPABASE_URL+'/storage/v1/upload/resumable',
 retryDelays:[0,3000,5000,10000,20000],
@@ -1412,23 +1455,22 @@ contentType:'application/pdf',
 cacheControl:'3600'
 },
 onError:function(error){
-uploadMessage.textContent='Upload failed: '+error.message;
-uploadButton.disabled=false;
+fail(error);
 },
 onProgress:function(bytesUploaded,bytesTotal){
 const percent=Math.round(bytesUploaded/bytesTotal*100);
 progressBar.value=percent;
-uploadMessage.textContent='Uploading material: '+percent+'%';
+uploadMessage.textContent='File '+(i+1)+' of '+files.length+
+': '+percent+'% — '+file.name;
 },
 onSuccess:async function(){
-uploadMessage.textContent='Upload complete. Saving material details...';
-progressBar.value=100;
+if(settled)return;
 
 try{
 const {error:insertError}=await supabase
 .from('library_items')
 .insert({
-title:title,
+title:materialTitle,
 group_name:groupInput.value,
 academic_level_id:academicLevelInput.value||null,
 academic_course_id:academicCourseInput.value||null,
@@ -1440,41 +1482,48 @@ storage_path:storagePath
 
 if(insertError){
 await supabase.storage.from('learning-library').remove([storagePath]);
-uploadMessage.textContent='Saving failed: '+insertError.message;
-uploadButton.disabled=false;
-return;
+throw insertError;
 }
 
-uploadMessage.textContent='Material uploaded successfully!';
-titleInput.value='';
-descriptionInput.value='';
-fileInput.value='';
-progressBar.value=0;
-uploadButton.disabled=false;
-
-await window.loadLibrary();
+settled=true;
+uploadedFiles.push(file.name);
+progressBar.value=100;
+resolve();
 
 }catch(error){
-uploadMessage.textContent='Saving failed: '+error.message;
-uploadButton.disabled=false;
+fail(error);
 }
 }
 });
-} catch(error) {
-uploadMessage.textContent='Upload initialization failed: '+error.message;
-uploadButton.disabled=false;
-return;
-}
 
 upload.findPreviousUploads().then(function(previousUploads){
 if(previousUploads.length>0){
 upload.resumeFromPreviousUpload(previousUploads[0]);
 }
 upload.start();
-}).catch(function(error){
-uploadMessage.textContent='Could not start upload: '+error.message;
-uploadButton.disabled=false;
+}).catch(fail);
+
+}catch(error){
+fail(error);
+}
 });
+}
+
+uploadMessage.textContent='Successfully uploaded '+uploadedFiles.length+
+' of '+files.length+' PDF files.';
+titleInput.value='';
+descriptionInput.value='';
+fileInput.value='';
+progressBar.value=0;
+await window.loadLibrary();
+
+}catch(error){
+uploadMessage.textContent='Upload stopped: '+error.message+
+'. Successfully saved '+uploadedFiles.length+' file(s): '+
+uploadedFiles.join(', ')+'.';
+}finally{
+uploadButton.disabled=false;
+}
 };
 
 
@@ -1508,7 +1557,8 @@ bulkPanel.append(
  bulkHeading,bulkInfo,bulkFiles,
  bulkButton,bulkProgress,bulkMessage
 );
-output.appendChild(bulkPanel);
+addLearningCentreSection('4. Bulk university PDF upload', bulkPanel);
+output.appendChild(learningCentre);
 
 function bulkNormalize(value){
  return value.toLowerCase()
