@@ -864,6 +864,7 @@ output.appendChild(heading);
 
     details.append(summary, element);
     learningCentre.appendChild(details);
+    return details;
   }
 
   // SOMA_ALL_GROUP_UPLOAD_V1
@@ -1054,7 +1055,7 @@ output.appendChild(heading);
       }
     });
 
-    addLearningCentreSection('1. Add course, unit and upload materials', panel, true);
+    const mainUploadSection = addLearningCentreSection('1. UPLOAD MATERIALS — create courses, units and upload documents', panel, true);
     loadGroups().catch(e => message.textContent = 'Could not load academic groups: ' + e.message);
   }
   // END SOMA_ALL_GROUP_UPLOAD_V1
@@ -1097,7 +1098,13 @@ output.appendChild(heading);
     }
 
     adminContentItems=data||[];
+    const previousGroup = adminContentGroup.value;
     const groups=[...new Set(adminContentItems.map(x=>x.group_name).filter(Boolean))];
+
+    const validIds = new Set(adminContentItems.map(x=>String(x.id)));
+    for (const id of selectedAdminContentIds) {
+      if (!validIds.has(id)) selectedAdminContentIds.delete(id);
+    }
 
     adminContentGroup.replaceChildren();
     const allOption=document.createElement('option');
@@ -1112,120 +1119,214 @@ output.appendChild(heading);
       adminContentGroup.appendChild(option);
     });
 
+    adminContentGroup.value = groups.includes(previousGroup) ? previousGroup : '';
     renderAdminContent();
   }
 
-  function renderAdminContent(){
-    const term=adminContentSearch.value.trim().toLowerCase();
-    const group=adminContentGroup.value;
+  const selectedAdminContentIds = new Set();
 
-    const matches=adminContentItems.filter(item=>{
-      const text=(item.title||'')+' '+(item.description||'')+' '+(item.category||'');
-      return (!term||text.toLowerCase().includes(term)) &&
-             (!group||item.group_name===group);
+  function renderAdminContent(){
+    const term = adminContentSearch.value.trim().toLowerCase();
+    const group = adminContentGroup.value;
+
+    const matches = adminContentItems.filter(item => {
+      const text = (item.title||'')+' '+(item.description||'')+' '+(item.category||'')+' '+(item.group_name||'');
+      return (!term || text.toLowerCase().includes(term)) &&
+             (!group || item.group_name === group);
     });
 
     adminContentResults.replaceChildren();
-    adminContentStatus.textContent=
-      matches.length+' matching materials found.';
 
-    if(!matches.length){
-      adminContentResults.appendChild(
-        makeElement('p','No matching materials found.')
+    const toolbar = document.createElement('div');
+    toolbar.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0;';
+
+    const selectAllLabel = document.createElement('label');
+    selectAllLabel.style.cssText = 'display:flex;gap:6px;align-items:center;font-weight:600;';
+
+    const selectAll = document.createElement('input');
+    selectAll.type = 'checkbox';
+    selectAll.checked = matches.length > 0 &&
+      matches.every(item => selectedAdminContentIds.has(String(item.id)));
+    selectAll.disabled = !matches.length;
+
+    selectAll.onchange = () => {
+      matches.forEach(item => {
+        if (!item.id) return;
+        if (selectAll.checked) selectedAdminContentIds.add(String(item.id));
+        else selectedAdminContentIds.delete(String(item.id));
+      });
+      renderAdminContent();
+    };
+
+    selectAllLabel.append(selectAll, document.createTextNode('Select all shown'));
+    toolbar.appendChild(selectAllLabel);
+
+    const selectedCount = document.createElement('span');
+    selectedCount.textContent = selectedAdminContentIds.size + ' selected';
+    selectedCount.style.cssText = 'font-size:13px;color:#555;';
+    toolbar.appendChild(selectedCount);
+
+    const deleteSelected = document.createElement('button');
+    deleteSelected.className = 'action';
+    deleteSelected.textContent = 'DELETE SELECTED';
+    deleteSelected.style.background = '#a32626';
+    deleteSelected.disabled = selectedAdminContentIds.size === 0;
+
+    deleteSelected.onclick = async () => {
+      const chosen = adminContentItems.filter(item =>
+        item.id && selectedAdminContentIds.has(String(item.id))
       );
-      return;
-    }
 
-    matches.forEach(item=>{
-      const card=document.createElement('div');
-      card.className='material';
+      if (!chosen.length) {
+        alert('Select at least one material.');
+        return;
+      }
 
-      const title=makeElement('h4',item.title||'Untitled material');
-      const details=makeElement('p',
-        (item.group_name||'Unassigned')+' • '+
-        (item.category||'Learning material')
-      );
-      const description=makeElement('p',item.description||'');
+      if (!confirm('Permanently delete ' + chosen.length +
+        ' selected materials and their PDFs? This cannot be undone.')) return;
 
-      const preview=document.createElement('button');
-      preview.className='action';
-      preview.textContent='PREVIEW ONLINE';
+      deleteSelected.disabled = true;
+      deleteSelected.textContent = 'DELETING...';
 
-      preview.onclick=async()=>{
-        const tab=window.open('about:blank','_blank');
-        if(!tab){
-          alert('Allow pop-ups to preview this PDF.');
-          return;
-        }
-        const {data,error}=await supabase.storage
-          .from('learning-library')
-          .createSignedUrl(item.storage_path,3600);
+      let deleted = 0;
+      let failed = 0;
 
-        if(error){
-          tab.close();
-          alert('Preview failed: '+error.message);
-          return;
-        }
-        tab.location.href=data.signedUrl;
-      };
-
-      const remove=document.createElement('button');
-      remove.className='action';
-      remove.textContent='DELETE MATERIAL';
-      remove.style.background='#a32626';
-
-      remove.onclick=async()=>{
-        if(!confirm('Permanently delete "'+item.title+
-          '" and its PDF? This cannot be undone.'))return;
-
-        if(!item.id||!item.storage_path){
-          alert('Material details are incomplete. Cannot delete safely.');
-          return;
+      for (const item of chosen) {
+        if (!item.storage_path || !item.id) {
+          failed++;
+          continue;
         }
 
-        remove.disabled=true;
-        remove.textContent='DELETING...';
-
-        try{
-          const {error:storageError}=await supabase.storage
+        try {
+          const {error: storageError} = await supabase.storage
             .from('learning-library')
             .remove([item.storage_path]);
 
-          if(storageError){
-            alert('PDF deletion failed: '+storageError.message);
-            remove.disabled=false;
-            remove.textContent='DELETE MATERIAL';
-            return;
+          if (storageError) {
+            failed++;
+            continue;
           }
 
-          const {error:dbError}=await supabase
+          const {error: dbError} = await supabase
             .from('library_items')
             .delete()
-            .eq('id',item.id);
+            .eq('id', item.id);
 
-          if(dbError){
-            alert('PDF deleted, but database record remains: '+dbError.message);
-            remove.disabled=false;
-            remove.textContent='DELETE MATERIAL';
-            await refreshAdminContent();
-            return;
+          if (dbError) {
+            failed++;
+            continue;
           }
 
-          alert('Material and PDF deleted successfully.');
-          await refreshAdminContent();
-
-        }catch(error){
-          alert('Deletion failed: '+error.message);
-          remove.disabled=false;
-          remove.textContent='DELETE MATERIAL';
+          deleted++;
+          selectedAdminContentIds.delete(String(item.id));
+        } catch (error) {
+          failed++;
         }
+      }
+
+      alert('Bulk deletion finished. Deleted: ' + deleted +
+        '. Failed: ' + failed + '.');
+
+      await refreshAdminContent();
+      renderAdminContent();
+    };
+
+    toolbar.appendChild(deleteSelected);
+    adminContentResults.appendChild(toolbar);
+
+    adminContentStatus.textContent =
+      matches.length + ' matching materials found.';
+
+    if (!matches.length) {
+      adminContentResults.appendChild(makeElement('p','No matching materials found.'));
+      return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'max-height:65vh;overflow:auto;width:100%;';
+
+    const table = document.createElement('table');
+    table.style.cssText = 'width:100%;border-collapse:collapse;font-size:13px;';
+
+    const head = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+
+    ['Select','Material','Group','Category','Preview'].forEach(label => {
+      const th = document.createElement('th');
+      th.textContent = label;
+      th.style.cssText = 'position:sticky;top:0;background:#eef2f7;padding:9px;text-align:left;border-bottom:1px solid #ccd3dc;';
+      headerRow.appendChild(th);
+    });
+
+    head.appendChild(headerRow);
+    table.appendChild(head);
+
+    const body = document.createElement('tbody');
+
+    matches.forEach(item => {
+      const row = document.createElement('tr');
+      row.style.borderBottom = '1px solid #e1e5eb';
+
+      const checkCell = document.createElement('td');
+      checkCell.style.padding = '8px';
+
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = !!item.id && selectedAdminContentIds.has(String(item.id));
+      check.disabled = !item.id;
+      check.onchange = () => {
+        if (check.checked) selectedAdminContentIds.add(String(item.id));
+        else selectedAdminContentIds.delete(String(item.id));
+        renderAdminContent();
+      };
+      checkCell.appendChild(check);
+
+      const titleCell = document.createElement('td');
+      titleCell.textContent = item.title || 'Untitled material';
+      titleCell.style.cssText = 'padding:8px;max-width:220px;overflow-wrap:anywhere;font-weight:600;';
+
+      const groupCell = document.createElement('td');
+      groupCell.textContent = item.group_name || 'Unassigned';
+      groupCell.style.padding = '8px';
+
+      const categoryCell = document.createElement('td');
+      categoryCell.textContent = item.category || 'Learning material';
+      categoryCell.style.padding = '8px';
+
+      const actionCell = document.createElement('td');
+      actionCell.style.padding = '8px';
+
+      const preview = document.createElement('button');
+      preview.className = 'action';
+      preview.textContent = 'VIEW';
+      preview.onclick = async () => {
+        const tab = window.open('about:blank','_blank');
+        if (!tab) {
+          alert('Allow pop-ups to preview this PDF.');
+          return;
+        }
+
+        const {data,error} = await supabase.storage
+          .from('learning-library')
+          .createSignedUrl(item.storage_path,3600);
+
+        if (error) {
+          tab.close();
+          alert('Preview failed: ' + error.message);
+          return;
+        }
+        tab.location.href = data.signedUrl;
       };
 
-      card.append(title,details,description,preview,remove);
-      adminContentResults.appendChild(card);
+      actionCell.appendChild(preview);
+      row.append(checkCell,titleCell,groupCell,categoryCell,actionCell);
+      body.appendChild(row);
     });
-  }
 
+    table.appendChild(body);
+    wrapper.appendChild(table);
+    adminContentResults.appendChild(wrapper);
+  }
   adminContentSearch.oninput=renderAdminContent;
   adminContentGroup.onchange=renderAdminContent;
 
@@ -1235,7 +1336,7 @@ output.appendChild(heading);
   refreshAdminContentButton.onclick=refreshAdminContent;
   adminContentPanel.appendChild(refreshAdminContentButton);
 
-  addLearningCentreSection('2. Search and manage uploaded materials', adminContentPanel);
+  addLearningCentreSection('2. VIEW, SEARCH AND DELETE MATERIALS', adminContentPanel);
   refreshAdminContent().catch(error=>{
     adminContentStatus.textContent='Content manager error: '+error.message;
   });
@@ -1363,7 +1464,7 @@ uploadButton,
 uploadMessage
 );
 
-addLearningCentreSection('3. Upload documents to an existing course or unit', panel);
+mainUploadSection.appendChild(panel);
 loadAcademicUploadGroups().catch(error=>{
  console.error('Academic groups loading failed:',error);
  uploadMessage.textContent='Could not load academic groups: '+error.message;
@@ -1557,7 +1658,7 @@ bulkPanel.append(
  bulkHeading,bulkInfo,bulkFiles,
  bulkButton,bulkProgress,bulkMessage
 );
-addLearningCentreSection('4. Bulk university PDF upload', bulkPanel);
+addLearningCentreSection('3. BULK UNIVERSITY PDF UPLOAD', bulkPanel);
 output.appendChild(learningCentre);
 
 function bulkNormalize(value){
